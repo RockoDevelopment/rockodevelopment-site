@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta charset="utf-8">
+<title>You&#039;re invited</title>
+<meta name="description" content="Tap to say if you&#039;re in.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121024">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://rockodevelopment.com/wrangle/">
+<link rel="icon" href="/wrangle/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/wrangle/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/wrangle/icon-192.png">
+<link rel="apple-touch-icon" href="/wrangle/apple-touch-icon.png">
+<link rel="manifest" href="/wrangle/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wrangle">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="You&#039;re invited">
+<meta property="og:description" content="Tap to say if you&#039;re in.">
+<meta property="og:url" content="https://rockodevelopment.com/wrangle/">
+<meta property="og:image" content="https://rockodevelopment.com/wrangle/og-image.png">
+<meta property="og:image:secure_url" content="https://rockodevelopment.com/wrangle/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="You&#039;re invited">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You&#039;re invited">
+<meta name="twitter:description" content="Tap to say if you&#039;re in.">
+<meta name="twitter:image" content="https://rockodevelopment.com/wrangle/og-image.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+:root{
+  --bg:#121024; --surface:#1B1934; --surface-2:#252247;
+  --ink:#F2F0FA; --muted:#A5A1C0; --line:rgba(255,255,255,.13);
+  --primary:#8E8AFF; --primary-soft:#232150;
+  --accent:#FF6E4E; --accent-soft:#3A1E17;
+  --indigo:#8E8AFF; --indigo-soft:#232150;
+  --mint:#1FCB8B; --mint-soft:#10322A;
+  --amber:#FFB020; --amber-soft:#36290F; --red:#F25555; --red-soft:#3A1C1C;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.5), 0 24px 56px rgba(0,0,0,.6);
+  --display:'Outfit', ui-rounded, system-ui, sans-serif;
+  --body:'Inter', system-ui, -apple-system, sans-serif;
+  --r:20px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--ink);
+  background:var(--bg);
+  font-family:var(--body); -webkit-font-smoothing:antialiased;
+  display:block; padding:0; overflow:hidden;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:8px}
+
+#phone{
+  position:relative; width:100%; height:100%; min-height:100%;
+  background:var(--bg); overflow:hidden;
+  display:flex; flex-direction:column;
+}
+.browser{
+  position:absolute; inset:0; background:var(--bg);
+  display:flex; flex-direction:column; z-index:70; color:var(--ink);
+}
+.webbody{
+  flex:1; overflow-y:auto; overflow-x:hidden;
+  padding:env(safe-area-inset-top,0px) 20px calc(28px + env(safe-area-inset-bottom,0px));
+  background:var(--bg);
+  scrollbar-width:none; -ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+}
+.webbody::-webkit-scrollbar{width:0;height:0;display:none}
+
+.poster{position:relative;width:100%;overflow:hidden;display:flex;align-items:flex-end;background:var(--surface-2)}
+.poster > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* WRG-064 item 18: the app's own banner art for this event (q/covers/banner-*.jpg), over the SVG stand-in. */
+.poster > .poster-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.poster > .poster-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s ease;z-index:1}
+.poster > .poster-photo.on{opacity:1}
+.poster > .poster-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%);opacity:0;transition:opacity .35s ease}
+.poster > .poster-photo.on + .poster-scrim{opacity:1}
+.final-card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--shadow);text-align:left}
+.final-card .eb{margin:0;font:700 12px/1 var(--body);letter-spacing:.08em;color:#FF5A36}
+.final-card h2{margin:6px 0 12px;font:800 26px/1.15 var(--display);color:var(--ink);letter-spacing:-.02em}
+.final-row{display:flex;gap:10px;margin:7px 0;font-size:15px;color:var(--ink);line-height:1.4}
+.final-row b{flex:none;width:58px;color:var(--muted);font-weight:600}
+.final-you{margin:14px 0 0;font-weight:700;color:var(--ink)}
+.poster .pt{position:relative;z-index:2;padding:16px;width:100%;
+  background:linear-gradient(to top, rgba(8,6,24,.62), rgba(8,6,24,.12) 62%, transparent)}
+.webbody .poster .pt{padding-bottom:30px}
+.poster .pt h3{color:#fff;font-size:21px;font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.02em}
+.poster .pt p{color:rgba(255,255,255,.86);font-size:12.5px;margin:3px 0 0}
+.poster .badge2{position:absolute;z-index:2;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.93);color:#171535;font-size:11px;font-weight:800;
+  padding:5px 10px;border-radius:999px;letter-spacing:.02em}
+
+.herocard{background:var(--surface);margin:-18px 16px 0;border-radius:22px;padding:20px;
+  box-shadow:0 10px 30px rgba(23,21,53,.13);position:relative;z-index:2}
+.pitch{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.12;
+  letter-spacing:-.02em;color:var(--ink);margin:0}
+.pitchfoot{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--line)}
+
+.av{border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-family:var(--display);flex:none}
+.btn{
+  touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;
+  background:linear-gradient(180deg, #A3A0FF, #7D77F7);
+  box-shadow:0 10px 26px rgba(125,119,247,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  color:#fff;font-weight:700;font-size:16px;font-family:var(--display);width:100%;
+  transition:transform .12s ease;
+}
+.btn:active{transform:scale(.975)}
+.btn:disabled{opacity:.45}
+.mark{width:26px;height:26px;flex:none}
+.wlogo{flex:none;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+.wlogo img{display:block;flex:none}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;
+    stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.ic.sm{width:16px;height:16px;stroke-width:2.1}
+
+.wchip{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-size:13.5px;font-weight:600;color:var(--ink)}
+.wchip.on{
+  background:linear-gradient(180deg, #A3A0FF, #7D77F7);
+  box-shadow:0 10px 26px rgba(125,119,247,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  color:#fff;
+}
+.slot{flex:1 1 calc(50% - 8px);min-width:0;padding:13px 10px;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:13.5px;text-align:center;color:var(--ink)}
+.slot.on{
+  background:linear-gradient(180deg, #A3A0FF, #7D77F7);
+  box-shadow:0 10px 26px rgba(125,119,247,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  color:#fff;
+}
+.big3{flex:1;padding:16px 6px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-family:var(--display);font-size:15px;color:var(--ink);text-align:center}
+.big3.on{
+  background:linear-gradient(180deg, #A3A0FF, #7D77F7);
+  box-shadow:0 10px 26px rgba(125,119,247,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  color:#fff;
+}
+
+h1{font-family:var(--display);letter-spacing:-.02em;margin:0;font-size:28px;font-weight:700;line-height:1.15}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Option B Got it — profile banner + text link + gradient CTA.
+   Banner math matches ProfileBannerArt. No planner-pitch copy. */
+.wr-banner{
+  position:relative;
+  width:100%;
+  height:calc(var(--wr-inset-top, 0px) + 120px);
+  overflow:hidden;
+  background:#121024;
+  flex:none;
+}
+.wr-banner-wash{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(180deg, rgba(46,40,110,0.51) 0%, rgba(18,16,36,0.94) 100%),
+    radial-gradient(ellipse at 50% -10%, rgba(142,138,255,0.28) 0%, rgba(142,138,255,0) 70%);
+  pointer-events:none;
+}
+.wr-banner-ghost{
+  position:absolute;
+  width:calc(100% * 640 / 1080 * 1024 / 424);
+  height:auto;
+  left:calc(100% * 920 / 1080 - 100% * 640 / 1080 * 1024 / 424 * 511.5 / 1024);
+  top:calc(var(--wr-inset-top, 0px) + 120px * 168 / 360);
+  transform:translateY(calc(-100% * 502.5 / 1024));
+  opacity:0.12;
+  pointer-events:none;
+  user-select:none;
+}
+.wr-banner-fade{
+  position:absolute;left:0;right:0;bottom:0;height:28px;
+  background:linear-gradient(180deg, rgba(18,16,36,0) 0%, #121024 100%);
+  pointer-events:none;
+}
+html{--wr-inset-top:0px}
+.webbody>.wr-banner{margin:0 -20px 0;width:calc(100% + 40px)}
+/* Date-ask note cards (Nov 15 2026): handwritten lined note with Yes / No boxes. */
+@font-face{font-family:'WrangleHand';src:url('caveat.woff') format('woff');font-weight:400 700;font-display:swap}
+/* 1.0.18 item 1: host-picked title fonts (OFL), same files as the app's assets/fonts. */
+@font-face{font-family:'WranglePacifico';src:url('fonts/Pacifico-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'WrangleAbril';src:url('fonts/AbrilFatface-Regular.ttf') format('truetype');font-display:swap}
+/* 1.0.18 item 1: the invite theme over the cover, same as the app's InviteCoverFx
+   (src/ui/Motion.tsx): a 34% diagonal gradient and six drifting dots. */
+.poster > .inv-fx{position:absolute;inset:0;z-index:3;pointer-events:none}
+.inv-fx i{position:absolute;border-radius:50%;opacity:.35;animation:invDrift 9s ease-in-out infinite}
+.inv-fx i:nth-child(odd){animation-name:invDriftUp}
+@keyframes invDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+@keyframes invDriftUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion: reduce){.inv-fx i{animation:none}}
+.note-cover{margin:-52px 0 0;border-radius:20px;overflow:hidden;position:relative;z-index:2;box-shadow:var(--shadow)}
+.note{position:relative;margin:18px 2px 0;padding:14px 20px 14px 50px;background:#FFFDF4;border-radius:6px;transform:rotate(-1.2deg);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);color:#2A2A5A;font-family:'WrangleHand','Bradley Hand','Segoe Print',cursive;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,#BFD3F2 33px,#BFD3F2 34px);background-position:0 9px}
+.note:before{content:'';position:absolute;left:36px;top:0;bottom:0;width:2px;background:#F2A0A8}
+.note:after{content:'';position:absolute;right:0;top:0;width:30px;height:30px;background:linear-gradient(225deg,#14102e 50%,#EDE3C4 50%);border-bottom-left-radius:4px}
+.note p{margin:0;line-height:34px}
+.note .hi{font-size:29px}
+.note .msg{font-size:31px;overflow-wrap:anywhere}
+.note .sign{font-size:28px;text-align:right}
+.note .opts{display:flex;gap:34px;margin:2px 0}
+.note .opt{display:flex;align-items:center;gap:9px;background:none;border:0;padding:0;font:inherit;font-size:32px;color:#2A2A5A;cursor:pointer;line-height:34px}
+.note .opt svg{width:32px;height:32px;flex:none}
+.note-meta{margin:22px 4px 0;font-size:15px;color:var(--muted);line-height:1.7}
+.note-meta b{color:var(--ink);font-weight:700}
+.plan-link{
+  display:inline-block;
+  color:#A3A0FF;
+  font-family:var(--display);
+  font-weight:600;
+  font-size:15px;
+  line-height:1.4;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+  text-decoration-color:rgba(163,160,255,0.55);
+  background:none;border:0;padding:2px 0;
+}
+.cta-grad{
+  display:block;box-sizing:border-box;
+  margin-top:4px;
+  width:100%;max-width:300px;
+  height:48px;line-height:48px;
+  border-radius:24px;
+  background:linear-gradient(180deg, #A3A0FF, #7D77F7);
+  box-shadow:0 10px 26px rgba(125,119,247,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+  color:#fff;
+  font-weight:700;font-family:var(--display);font-size:15px;
+  text-align:center;text-decoration:none;
+}
+</style>
+
+<div id="phone">
+  <div class="browser on" id="browser"></div>
+</div>
+
+<script>
+const LINK = new URLSearchParams(location.search);
+const _nm = (v, max) => (v || '').trim().replace(/\s+/g, ' ').slice(0, max || 40);
+const many = v => (v || '').split('|').map(x => _nm(x, 40)).filter(Boolean).slice(0, 8);
+
+let FROM  = _nm(LINK.get('from'), 40);
+let TO    = _nm(LINK.get('to'), 40);
+let WHAT  = _nm(LINK.get('what'), 80);
+let WHERE = _nm(LINK.get('where'), 80);
+let PRICE = _nm(LINK.get('price'), 40);
+let SLOTS = many(LINK.get('slots'));
+let CREW  = many(LINK.get('crew'));
+let POSTER_KEY = '';
+let PLANNER_STARTS_AT = '';
+// Nov 15 2026 (Rocko): organizer note on the web card, Google cover photo,
+// and the final plan on a reopened link (invite_final_by_token, 0042).
+let NOTE = '';
+let PHOTO_URL = '';
+// Home-address privacy (Nov 15 2026): an organizer-typed home / plain address
+// never shows a Google photo — always the plan's category art.
+let PRIVATE_PLACE = false;
+const BIZ_WORDS = /\b(hotel|motel|resort|inn|hostel|lodge|airport|terminal|stadium|arena|ballpark|theat(?:er|re)|cinema|museum|restaurant|bistro|cafe|café|coffee|bar|pub|brewery|winery|lounge|club|grill|steakhouse|pizzeria|diner|cantina|tavern|bowl(?:ing)?|lanes|golf|marina|pier|center|centre|hall|church|chapel|venue|gallery|zoo|aquarium|park|library|gym|studio|kitchen|taqueria|bakery|market|mall)\b/i;
+function looksLikePlainAddress(t){
+  t = String(t || '').trim();
+  if (!t) return false;
+  return /^\d{1,6}[A-Za-z]?\s+[A-Za-z]/.test(t) && !BIZ_WORDS.test(t);
+}
+function coverPhoto(){
+  if (PRIVATE_PLACE) return '';
+  if (looksLikePlainAddress(PLACE) || (FINAL && looksLikePlainAddress(FINAL.place_name))) return '';
+  return PHOTO_URL;
+}
+// Pick-first (Nov 15 2026): the place chosen before invites went out.
+let PLACE = '';
+let PLACE_ADDRESS = '';
+let FINAL = null;        // { when_label, place_name, area, address, lat, lng, crawl_stops }
+let PLAN_STATUS = '';
+let MY_STATUS = '';
+
+const ICON = {
+  x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  lock:'<rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+  send:'<path d="M21.5 2.5L10.8 13.2M21.5 2.5l-6.8 19-3.9-8.3-8.3-3.9z"/>',
+  utensils:'<path d="M4 2.5v7a3 3 0 0 0 6 0v-7M7 2.5v19"/><path d="M17.5 2.5C16 5 15.5 7 15.5 9c0 2.6 2 3.5 2 3.5v9"/>',
+  gamepad:'<rect x="2.5" y="7" width="19" height="10.5" rx="4"/><path d="M7 10.6v3.4M5.3 12.3h3.4"/><circle cx="16" cy="11.2" r="1.1"/><circle cx="18.4" cy="13.6" r="1.1"/>',
+  mountain:'<path d="M2.5 20.5l6.4-11 4.1 6.3 2.3-3.4 6.2 8.1z"/><circle cx="17" cy="5.5" r="2.2"/>',
+  film:'<rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M7.5 3.5v17M16.5 3.5v17M2.5 12h19M2.5 7.8h5M2.5 16.2h5M16.5 7.8h5M16.5 16.2h5"/>',
+  party:'<path d="M4 20.5l3.4-9.6 6.7 6.7z"/><path d="M14.5 9.5c1-1 1-2.6 0-3.6M18 12c2-2 2-5.3 0-7.3M11.5 5.5l.6-1.9M16.8 16.6l1.9-.6M20.5 9.5l1.4 1.4"/>',
+  trophy:'<path d="M7.5 3.5h9v5.2a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5H5a2.8 2.8 0 0 0 2.8 2.8M16.5 5H19a2.8 2.8 0 0 1-2.8 2.8"/><path d="M12 13.2V17M8.5 20.5h7"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8.5 3v15.5"/>',
+  heart:'<path d="M12 20.2S3.5 14.5 3.5 8.9A4.4 4.4 0 0 1 12 6.2 4.4 4.4 0 0 1 20.5 8.9C20.5 14.5 12 20.2 12 20.2Z"/>',
+  crown:'<path d="M4 18h16M5 16 3.8 7.5l4.6 3.6L12 4l3.6 7.1 4.6-3.6L19 16z"/>',
+  disco:'<circle cx="12" cy="14" r="6.5"/><path d="M12 2.5v5M5.5 14h13M12 7.5c-2.6 3.8-2.6 9.2 0 13M12 7.5c2.6 3.8 2.6 9.2 0 13"/>',
+  music:'<path d="M9 18V5.5l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="15.5" r="3"/>',
+  cannabis:(function(){ // 420 card glyph (same geometry as the app icon)
+    let g = '';
+    [[0,1],[36,.82],[-36,.82],[74,.58],[-74,.58]].forEach(function(a){
+      const l = 9.2*a[1], wd = l*.26, f = n => n.toFixed(2);
+      g += `<path transform="translate(12 15.5) rotate(${a[0]})" d="M0 0 C${f(wd)} ${f(-l*.25)} ${f(wd*.9)} ${f(-l*.7)} 0 ${f(-l)} C${f(-wd*.9)} ${f(-l*.7)} ${f(-wd)} ${f(-l*.25)} 0 0Z"/>`;
+    });
+    return g + '<path d="M12 15.5V21.5"/>';
+  })(),
+};
+const I = (name, cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[name]||''}</svg>`;
+
+/* Bare Wrangle logo, same as src/ui/WrangleLogo.tsx: assets/adaptive-icon.png,
+   no squared plate, 36px box next to 15px type (asset 1024, fit 584). */
+function wrangleLogo(textPt){
+  const box = Math.round(36 * (textPt / 15));
+  const size = box * (1024 / 584);
+  return `<span class="wlogo" style="width:${box}px;height:${box}px" aria-hidden="true"><img src="adaptive-icon.png" alt="" width="${Math.round(size)}" height="${Math.round(size)}" style="width:${size}px;height:${size}px"></span>`;
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const haptic = () => { try{ navigator.vibrate && navigator.vibrate(12); }catch(e){} };
+
+function initials(name){
+  const parts = String(name).trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return (name.slice(0, 1) || '').toUpperCase();
+}
+const av = (name, size=36) => {
+  const ini = initials(name);
+  return `<div class="av" style="width:${size}px;height:${size}px;font-size:${(size*.36).toFixed(1)}px;background:#FF5A36">${esc(ini)}</div>`;
+};
+/* 1.0.16 item 11: the host's own photo next to "Nikki invited you"
+   (invite_host_by_token, 0057). Same URL rule as src/engine/inviteHeader.ts. */
+let HOST_PHOTO = '';
+const HOST_PHOTO_RE = /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/avatars\/[A-Za-z0-9\/_.%-]+(\?[A-Za-z0-9=&_.%-]*)?$/;
+function safeHostPhotoUrl(raw){
+  if (typeof raw !== 'string') return '';
+  const t = raw.trim();
+  return (t.length <= 600 && HOST_PHOTO_RE.test(t)) ? t : '';
+}
+const hostAv = (name, size=36) => HOST_PHOTO
+  ? `<img class="av" src="${esc(HOST_PHOTO)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover" onerror="HOST_PHOTO='';render()">`
+  : av(name, size);
+
+/* ---- category posters ---------------------------------------------
+   Stand-in cover art until Google Places photos arrive in Stage 2: a bold
+   colour field, a category pattern, and the plan title. Generated, so every
+   plan has a face with no asset pipeline. */
+const POSTERS = {
+  food:     {from:'#FF7A4D', to:'#E03E12', icon:'utensils', label:'Food'},
+  games:    {from:'#7A62FF', to:'#3A2AA8', icon:'gamepad',  label:'Games'},
+  outdoors: {from:'#35C98A', to:'#12795A', icon:'mountain', label:'Outdoors'},
+  movies:   {from:'#4A6CF0', to:'#1E2C86', icon:'film',     label:'Movies'},
+  party:    {from:'#FF5FA2', to:'#B01667', icon:'party',    label:'Party'},
+  sports:   {from:'#FFB020', to:'#C96A05', icon:'trophy',   label:'Sports'},
+  study:    {from:'#5BBBD6', to:'#1C6A86', icon:'book',     label:'Study'},
+  smoke_session: {from:'#3FA65C', to:'#0E3D20', icon:'cannabis', label:'420'},
+  // Date-ask note cards (Nov 15 2026), same colours as src/theme/tokens.ts.
+  date_ask:   {from:'#FF7A9C', to:'#A3123F', icon:'heart', label:'Date with me'},
+  homecoming: {from:'#F2B544', to:'#9A4A12', icon:'crown', label:'Homecoming'},
+  prom:       {from:'#9B6BFF', to:'#2E1470', icon:'disco', label:'Prom'},
+  dance:      {from:'#22C1C3', to:'#1B3A8F', icon:'music', label:'Dance'},
+};
+/* Each category gets its OWN composition, not one design recoloured seven
+   times. `w(a)` is white at alpha a. */
+const w = a => `rgba(255,255,255,${a})`;
+/* 420 leaf, same numbers as the app (src/ui/posterCampusArt.tsx cannabisLeaf). */
+function cannabisLeaf(cx, cy, rot, s, fa, sa, sw){
+  const f = n => (Math.round(n*10)/10).toString();
+  let g = '';
+  [[0,1],[32,.86],[-32,.86],[64,.66],[-64,.66],[100,.40],[-100,.40]].forEach(function(a){
+    const l = 88*a[1], lw = l*.22;
+    g += `<g transform="rotate(${a[0]})"><path d="M0 0 C${f(lw)} ${f(-l*.25)} ${f(lw*.9)} ${f(-l*.7)} 0 ${f(-l)} C${f(-lw*.9)} ${f(-l*.7)} ${f(-lw)} ${f(-l*.25)} 0 0Z" fill="${w(fa)}" stroke="${w(sa)}" stroke-width="${sw}" stroke-linejoin="round"/><path d="M0 -4V${f(-l*.82)}" stroke="${w(sa)}" stroke-width="${sw*.45}" stroke-linecap="round"/></g>`;
+  });
+  return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${s})">${g}<path d="M0 0V24" stroke="${w(sa)}" stroke-width="${sw}" stroke-linecap="round"/></g>`;
+}
+/* Date-ask art, same geometry as src/ui/posterDateArt.tsx. */
+const D_HEART = 'M0 7 C-8 0,-14 -5,-14 -11 C-14 -17,-9.5 -21,-5 -21 C-2.3 -21,-0.6 -19.6,0 -17.6 C0.6 -19.6,2.3 -21,5 -21 C9.5 -21,14 -17,14 -11 C14 -5,8 0,0 7Z';
+const D_STAR = 'M0 -10 L2.2 -2.2 L10 0 L2.2 2.2 L0 10 L-2.2 2.2 L-10 0 L-2.2 -2.2Z';
+const dHeart = (x,y,s,r,fa,sa,sw) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="${D_HEART}" fill="${w(fa)}" stroke="${w(sa)}" stroke-width="${sw/s}" stroke-linejoin="round"/>`;
+const dStar = (x,y,s,fa) => `<path transform="translate(${x} ${y}) scale(${s})" d="${D_STAR}" fill="${w(fa)}"/>`;
+const dNote = (x,y,s,r,fa,sa,sw) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke="${w(sa)}" stroke-width="${sw/s}">
+  <path d="M-3 12V-14l22-4v26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3 -6l22-4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="-9" cy="12" rx="6.5" ry="5" fill="${w(fa)}"/><ellipse cx="13" cy="8" rx="6.5" ry="5" fill="${w(fa)}"/></g>`;
+const dPennant = (x,y,r,s,fa,sa) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0 L46 9 L0 18Z M0 0V34" fill="${w(fa)}" stroke="${w(sa)}" stroke-width="${3/s}" stroke-linejoin="round" stroke-linecap="round"/>`;
+function dMum(cx, cy, s){
+  let g = '';
+  [[-26,6],[-12,2],[2,-2],[16,-5],[30,-9]].forEach(function(a, i){
+    g += `<path d="M${a[0]} 20 l${(4 + a[1]*.3).toFixed(1)} 96 l7 -10 l7 10 l-4 -96z" fill="${w(i%2?.10:.15)}" stroke="${w(.18)}" stroke-width="3" stroke-linejoin="round"/>`;
+  });
+  for (let k=0;k<16;k++){
+    const a = k*Math.PI*2/16, x = (Math.cos(a)*42).toFixed(1), y = (Math.sin(a)*42).toFixed(1);
+    g += `<ellipse cx="${x}" cy="${y}" rx="17" ry="10" transform="rotate(${Math.round(a*180/Math.PI)} ${x} ${y})" fill="${w(.12)}" stroke="${w(.2)}" stroke-width="3"/>`;
+  }
+  return `<g transform="translate(${cx} ${cy}) scale(${s})">${g}<circle r="30" fill="${w(.16)}" stroke="${w(.24)}" stroke-width="4"/>
+    <path transform="translate(0 2) scale(1.5)" d="M-12 6h24M-11 4l-1.6-12 6 4.6 6.6-9.6 6.6 9.6 6-4.6L11 4z" fill="${w(.28)}"/></g>`;
+}
+function dDisco(cx, cy, r){
+  const id = 'dc' + (++_pid);
+  let g = '';
+  for (let n=0;n<9;n++){ const y = (n-4)*r/4.6; g += `<line x1="${-r}" y1="${y}" x2="${r}" y2="${y}" stroke="${w(.18)}" stroke-width="2.4"/>`; }
+  for (let n=0;n<7;n++) g += `<ellipse rx="${Math.abs(n-3)*r/3.4+.1}" ry="${r}" fill="none" stroke="${w(.18)}" stroke-width="2.4"/>`;
+  return `<g transform="translate(${cx} ${cy})"><defs><clipPath id="${id}"><circle r="${r}"/></clipPath></defs>
+    <line x1="0" y1="${-r-80}" x2="0" y2="${-r}" stroke="${w(.2)}" stroke-width="3"/>
+    <circle r="${r}" fill="${w(.12)}" stroke="${w(.24)}" stroke-width="5"/>
+    <g clip-path="url(#${id})">${g}<rect x="${-r*.55}" y="${-r*.62}" width="${r*.22}" height="${r*.2}" fill="${w(.35)}"/>
+    <rect x="${-r*.3}" y="${-r*.4}" width="${r*.2}" height="${r*.18}" fill="${w(.22)}"/></g></g>`;
+}
+const POSTER_ART = {
+  date_ask: () => dHeart(34,46,1.2,-18,.10,.18,3.2) + dHeart(26,132,1.0,14,.09,.16,3) + dHeart(78,92,.7,-30,.09,.15,2.6)
+    + dHeart(84,164,.8,22,.08,.14,2.6) + dStar(116,40,.7,.20) + dStar(60,176,.5,.16)
+    + `<g transform="translate(206 112) rotate(-6)"><rect x="-74" y="-50" width="148" height="100" rx="8" fill="${w(.12)}" stroke="${w(.22)}" stroke-width="5"/>
+       <path d="M-74 -46 L0 8 L74 -46" fill="none" stroke="${w(.22)}" stroke-width="5" stroke-linejoin="round"/>
+       <path transform="translate(0 6) scale(1.25)" d="${D_HEART}" fill="${w(.30)}"/></g>`,
+  homecoming: () => `<path d="M-6 30 Q60 50 130 28" fill="none" stroke="${w(.16)}" stroke-width="3"/>`
+    + dPennant(14,36,8,.62,.12,.20) + dPennant(54,41,2,.62,.10,.18) + dPennant(94,37,-8,.62,.12,.20)
+    + dStar(36,120,.8,.18) + dStar(92,150,.6,.16) + dStar(20,170,.5,.14) + dStar(120,100,.45,.14) + dMum(214,86,.95),
+  prom: () => dStar(34,42,1.5,.20) + dStar(80,96,1.0,.16) + dStar(28,140,1.2,.16) + dStar(96,166,.8,.14)
+    + dStar(120,40,.6,.18) + dStar(64,64,.45,.2) + dDisco(214,112,56) + dStar(292,64,1.1,.24) + dStar(150,160,.7,.18),
+  dance: () => `<polygon points="150,-10 186,-10 250,190 120,190" fill="${w(.07)}"/><polygon points="250,-10 280,-10 300,190 196,190" fill="${w(.05)}"/>`
+    + dNote(30,52,.95,-14,.12,.20,3.2) + dNote(30,140,.8,12,.10,.17,3) + dNote(84,96,.6,-24,.10,.16,2.6)
+    + dNote(90,168,.55,18,.09,.15,2.6) + dStar(118,44,.6,.18) + dStar(62,182,.45,.14) + dNote(210,104,2.4,-6,.16,.24,5.5),
+  smoke_session: () => cannabisLeaf(30,44,-26,.34,.09,.16,4/.34) + cannabisLeaf(22,128,22,.30,.08,.15,4/.30)
+    + cannabisLeaf(68,86,-50,.22,.08,.14,4/.22) + cannabisLeaf(70,168,40,.24,.08,.14,4/.24)
+    + cannabisLeaf(178,122,-4,.92,.12,.20,5.5/.92),
+  food: () => `
+    <circle cx="318" cy="96" r="78" stroke="${w(.16)}" stroke-width="10" fill="none"/>
+    <circle cx="318" cy="96" r="54" stroke="${w(.13)}" stroke-width="6" fill="none"/>
+    <circle cx="318" cy="96" r="30" fill="${w(.10)}"/>
+    <path d="M44 150c14-18 0-30 10-46s-2-26 8-40" stroke="${w(.18)}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M80 158c12-15 0-25 8-38" stroke="${w(.12)}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="150" cy="40" r="4" fill="${w(.20)}"/><circle cx="196" cy="68" r="2.6" fill="${w(.16)}"/>
+    <circle cx="118" cy="86" r="3" fill="${w(.14)}"/>`,
+  games: () => {
+    let g = '';
+    for (let c=0;c<11;c++) for (let r=0;r<5;r++)
+      g += `<rect x="${210+c*17}" y="${16+r*17}" width="11" height="11" rx="2.5" fill="${w(.05+((c+r)%4)*.045)}"/>`;
+    return g + `<path d="M52 108h22V86h22v22h22v22H96v22H74v-22H52z" fill="${w(.15)}"/>
+      <circle cx="196" cy="140" r="11" fill="${w(.14)}"/><circle cx="226" cy="156" r="11" fill="${w(.10)}"/>`;
+  },
+  outdoors: () => `
+    <circle cx="300" cy="58" r="30" fill="${w(.18)}"/>
+    <polygon points="0,190 86,74 150,190" fill="${w(.13)}"/>
+    <polygon points="104,190 206,52 300,190" fill="${w(.19)}"/>
+    <polygon points="236,190 330,96 390,190" fill="${w(.11)}"/>
+    <path d="M186 76l20 24-13 4-9-10-9 12-11-4z" fill="${w(.30)}"/>`,
+  movies: () => {
+    let g = `<polygon points="0,66 390,8 390,74 0,104" fill="${w(.11)}"/>
+             <polygon points="0,88 390,96 390,150 0,128" fill="${w(.07)}"/>`;
+    for (let i=0;i<9;i++) g += `<rect x="356" y="${6+i*21}" width="13" height="13" rx="3" fill="${w(.20)}"/>`;
+    for (let i=0;i<9;i++) g += `<rect x="20" y="${6+i*21}" width="13" height="13" rx="3" fill="${w(.12)}"/>`;
+    return g;
+  },
+  party: () => {
+    const sh = [[64,34,18],[128,20,-24],[212,46,36],[286,22,-12],[340,58,28],
+                [96,112,-32],[178,138,16],[258,118,-40],[324,148,22],[40,150,10]];
+    return sh.map(([x,y,r],i)=>`<rect x="${x}" y="${y}" width="13" height="7" rx="2" fill="${w(.14+(i%3)*.07)}" transform="rotate(${r} ${x+6} ${y+3})"/>`).join('')
+      + `<path d="M-10 92c40-26 70 18 110-8s70 20 110-6 70 18 110-8" stroke="${w(.16)}" stroke-width="6" fill="none" stroke-linecap="round"/>
+         <circle cx="160" cy="62" r="5" fill="${w(.22)}"/><circle cx="300" cy="96" r="3.4" fill="${w(.18)}"/>`;
+  },
+  sports: () => `
+    <circle cx="322" cy="94" r="74" stroke="${w(.10)}" stroke-width="14" fill="none"/>
+    <circle cx="322" cy="94" r="44" stroke="${w(.14)}" stroke-width="12" fill="none"/>
+    <circle cx="322" cy="94" r="15" fill="${w(.20)}"/>
+    <path d="M0 24h150M0 94h120M0 164h150" stroke="${w(.11)}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M150 44a52 52 0 0 1 0 100" stroke="${w(.15)}" stroke-width="5" fill="none"/>`,
+  study: () => {
+    let g = '';
+    for (let i=0;i<7;i++) g += `<path d="M64 ${30+i*23}h300" stroke="${w(.10)}" stroke-width="3" stroke-linecap="round"/>`;
+    return g + `<path d="M48 0v190" stroke="${w(.20)}" stroke-width="3"/>
+      <polygon points="330,0 390,0 390,58" fill="${w(.16)}"/><polygon points="330,0 390,58 330,58" fill="${w(.09)}"/>
+      <circle cx="24" cy="44" r="4" fill="${w(.16)}"/><circle cx="24" cy="96" r="4" fill="${w(.16)}"/>
+      <circle cx="24" cy="148" r="4" fill="${w(.16)}"/>`;
+  },
+};
+
+/* SVG ids are document-global. Every cover on a page sharing one id made
+   them all resolve to whichever node rendered last — which is what turned
+   the proposal, locked and invite covers grey. One id per cover, always. */
+let _pid = 0;
+function posterSvg(key){
+  const k = POSTERS[key] ? key : 'food';
+  const t = POSTERS[k];
+  const id = 'pg' + (++_pid);
+  return `<svg width="100%" height="100%" viewBox="0 0 390 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${t.from}"/><stop offset="1" stop-color="${t.to}"/></linearGradient>
+      <clipPath id="${id}c"><rect x="0" y="0" width="390" height="190"/></clipPath>
+    </defs>
+    <rect width="390" height="190" fill="url(#${id})"/>
+    <g clip-path="url(#${id}c)">${(POSTER_ART[k]||POSTER_ART.food)()}</g>
+    <g transform="translate(316 40) scale(2.9)" opacity=".38"
+       stroke="#fff" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      ${ICON[t.icon]}
+    </g>
+  </svg>`;
+}
+/** Full cover block: poster + title overlay. `h` is the height in px.
+ *  `faces` is the Stage 2 slot for attendee avatars over the art. */
+/* EVENT_BANNERS:BEGIN — generated from src/engine/eventBanner.ts by scripts/gen-event-banners.cjs. Do not edit by hand. */
+const EVENT_BANNERS = {"tacos":"cover:dining","pizza":"cover:dining","food":"cover:dining","coffee":"cover:cafe","movie":"cover:cinema","study":"art:study","bowling":"art:bowling","games":"art:games","outdoors":"art:outdoors","party":"art:party","sports":"art:sports","bar":"art:bar","club":"art:club","baby_shower":"art:baby_shower","celebration":"art:celebration","bachelor":"art:bachelor","bachelorette":"art:bachelorette","watch_party":"art:watch_party","tailgate":"art:tailgate","finals_break":"art:finals_break","friendsgiving":"art:friendsgiving","formal":"art:formal","date_dash":"art:date_dash","karaoke":"art:karaoke","club_meeting":"art:club_meeting","tennis":"art:tennis","basketball":"art:basketball","gym":"art:gym","pool":"art:pool","golf":"art:golf","bbq":"art:bbq","picnic":"art:picnic","graduation":"art:graduation","book_club":"art:book_club","choir":"art:choir","bible_study":"art:bible_study","smoke_session":"art:smoke_session","date_ask":"art:date_ask","homecoming":"art:homecoming","prom":"art:prom","dance":"art:dance","playdate":"parent:playdate","park_meetup":"parent:park_meetup","kids_birthday":"parent:kids_birthday","pta_meeting":"parent:pta_meeting","parents_night_out":"parent:parents_night_out","family_day":"parent:family_day","team_parents":"parent:team_parents","carpool":"parent:carpool"};
+const POSTER_BANNERS = {"food":"cover:dining","games":"art:games","movies":"cover:cinema","study":"art:study","outdoors":"art:outdoors","party":"art:party","sports":"art:sports","bar":"art:bar","club":"art:club","baby_shower":"art:baby_shower","celebration":"art:celebration","bachelor":"art:bachelor","bachelorette":"art:bachelorette","watch_party":"art:watch_party","tailgate":"art:tailgate","finals_break":"art:finals_break","friendsgiving":"art:friendsgiving","formal":"art:formal","date_dash":"art:date_dash","karaoke":"art:karaoke","club_meeting":"art:club_meeting","bowling":"art:bowling","tennis":"art:tennis","basketball":"art:basketball","gym":"art:gym","pool":"art:pool","golf":"art:golf","bbq":"art:bbq","picnic":"art:picnic","graduation":"art:graduation","book_club":"art:book_club","choir":"art:choir","bible_study":"art:bible_study","smoke_session":"art:smoke_session","date_ask":"art:date_ask","homecoming":"art:homecoming","prom":"art:prom","dance":"art:dance"};
+/* EVENT_BANNERS:END */
+/** WRG-064 item 18: the same banner the app shows for this event (invite and
+ *  roundup), from the app's own table above. '' when the plan has no type. */
+function eventBannerUrl(){
+  const k = EVENT_BANNERS[PLAN_CATEGORY || CAT] || POSTER_BANNERS[POSTER_KEY] || '';
+  return k ? 'q/covers/banner-' + k.replace(':', '-') + '.jpg' : '';
+}
+/* 1.0.18 item 1: the host's theme and title font. Same tables as
+   src/lib/inviteStyle.ts and src/lib/motionLogic.ts (keep identical). */
+const INVITE_THEMES = {
+  party: { from: '#8B5CF6', to: '#EC4899', dot: '#FDE68A' },
+  family: { from: '#F97316', to: '#DB2777', dot: '#FFFFFF' },
+  food: { from: '#F59E0B', to: '#DC2626', dot: '#FEF3C7' },
+  outdoors: { from: '#10B981', to: '#0EA5E9', dot: '#ECFDF5' },
+  holiday: { from: '#DC2626', to: '#7C3AED', dot: '#FDE68A' },
+};
+const INVITE_FONTS = {
+  outfit: { css: "'Outfit', ui-rounded, system-ui, sans-serif", scale: 1, weight: 700 },
+  inter: { css: "'Inter', system-ui, sans-serif", scale: 0.96, weight: 700 },
+  caveat: { css: "'WrangleHand', 'Bradley Hand', cursive", scale: 1.3, weight: 400 },
+  pacifico: { css: "'WranglePacifico', cursive", scale: 0.95, weight: 400 },
+  abril: { css: "'WrangleAbril', Georgia, serif", scale: 1.02, weight: 400 },
+};
+let INVITE_THEME_PICK = 'auto';
+let INVITE_FONT_PICK = 'outfit';
+function autoInviteTheme(category){
+  const c = String(category || '').toLowerCase();
+  if (/holiday|christmas|halloween|thanksgiving|new_year|easter|hanukkah|diwali|july/.test(c)) return 'holiday';
+  if (/hike|beach|camp|outdoor|run|bike|travel|trip|cruise|vacation|sport|park_meetup/.test(c)) return 'outdoors';
+  if (/playdate|kids|birthday|family|pta|carpool|parent/.test(c)) return 'family';
+  if (/dinner|brunch|lunch|coffee|drinks|food|bbq|pizza|bar/.test(c)) return 'food';
+  return 'party';
+}
+function inviteThemeNow(){
+  return INVITE_THEMES[INVITE_THEME_PICK] ? INVITE_THEME_PICK : autoInviteTheme(PLAN_CATEGORY || CAT);
+}
+function inviteFx(){
+  // 1.0.19: a stored theme (including older Auto/Party/None rows) is ignored.
+  // The shared card is the photo, untinted, with the title font only.
+  return '';
+}
+function inviteTitleStyle(){
+  const f = INVITE_FONTS[INVITE_FONT_PICK] || INVITE_FONTS.outfit;
+  if (f === INVITE_FONTS.outfit) return '';
+  const size = Math.round(21 * f.scale);
+  return ` style="font-family:${f.css};font-weight:${f.weight};font-size:${size}px;letter-spacing:0;line-height:${INVITE_FONT_PICK === 'pacifico' ? 1.45 : 1.1}"`;
+}
+async function hydrateStyle(token){
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/invite_style_by_token', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json', 'Accept': 'application/json',
+        'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ p_token: token }),
+    });
+    if (!res.ok) return;
+    const v = await res.json();
+    if (v && typeof v === 'object') {
+      if (typeof v.theme === 'string') INVITE_THEME_PICK = v.theme;
+      if (typeof v.font === 'string' && INVITE_FONTS[v.font]) INVITE_FONT_PICK = v.font;
+    }
+  } catch (e) {}
+}
+function cover(key, title, sub, h=170, badge, faces, photo, fx){
+  // The category art is always painted first. A Google photo sits on top at
+  // opacity 0 and fades in only once it has loaded, so the cover never
+  // flashes black or blank; if it fails it is removed and the art stays.
+  return `<div class="poster" style="height:${h}px">
+    ${posterSvg(key)}
+    ${eventBannerUrl() ? `<img class="poster-art" src="${esc(eventBannerUrl())}" alt="" decoding="async" onerror="this.remove()">` : ''}
+    ${photo ? `<img class="poster-photo" src="${esc(photo)}" alt="" decoding="async"
+       onload="this.classList.add('on')" onerror="this.remove()">
+       <div class="poster-scrim"></div>` : ''}
+    ${badge ? `<span class="badge2">${badge}</span>` : ''}
+    ${faces && faces.length ? `<div class="pfaces">${faces.slice(0,4).map(k=>av(person(k),28)).join('')}</div>` : ''}
+    <div class="pt"><h3${fx ? inviteTitleStyle() : ''}>${esc(title)}</h3>${sub?`<p>${esc(sub)}</p>`:''}</div>
+    ${fx ? inviteFx() : ''}
+  </div>`;
+}
+
+const CAT_WORDS = [
+  ['smoke_session', /\bsmoke[- ]?(sessions?|sesh(es)?|outs?)\b|\b420\b|\b4\/20\b|\bfour[- ]twenty\b|\bcannabis\b|\bconsumption[- ]lounges?\b/i],
+  ['homecoming', /\bhomecoming\b|\bhoco\b/i],
+  ['prom', /\bprom(s|posals?)?\b/i],
+  ['date_ask', /\bdate with me\b|\bbe my date\b|\bask(ing)? \w+ out\b|\bgo(ing)? out with me\b|\bfirst dates?\b|\bdinner dates?\b|\bgo(ing)? on a date\b/i],
+  ['dance', /\bschool dances?\b|\b(the|a) dance\b(?! (club|floor|class|studio|party))|\bsadie(s| hawkins)\b|\bturnabout\b|\bspring fling\b|\bsnow ?ball\b/i],
+  ['tacos', /tacos?|taquer|al pastor/i],
+  ['games', /board ?game|game ?night|bowl(ing)?|arcade|poker|trivia/i],
+  ['outdoors', /hike|hiking|trail|park|picnic|kayak|paddle|outdoors?|walk\b/i],
+  ['party', /party|birthday|celebrat|housewarming|bday/i],
+  ['sports', /soccer|basketball|pickup|footy|tennis|run\b|gym|workout/i],
+  ['pizza', /pizza|slice|pie\b/i],
+  ['movie', /movie|film|cinema|theater|theatre/i],
+  ['coffee',/coffee|café|cafe|boba|bubble tea|latte/i],
+  ['study', /study|finals|cram|homework|library|revis/i],
+];
+const PARSER_TO_POSTER = {
+  tacos:'food', pizza:'food', coffee:'food', movie:'movies',
+  food:'food', movies:'movies', games:'games', outdoors:'outdoors',
+  party:'party', sports:'sports', study:'study', smoke_session:'smoke_session',
+  date_ask:'date_ask', homecoming:'homecoming', prom:'prom', dance:'dance',
+};
+const CAT = _nm(LINK.get('cat'), 40).toLowerCase();
+function invitePoster(){
+  if (POSTER_KEY && POSTERS[POSTER_KEY]) return POSTER_KEY;
+  if (POSTERS[CAT]) return CAT;
+  if (WHAT){
+    for (const [c, re] of CAT_WORDS){
+      if (re.test(WHAT)) return PARSER_TO_POSTER[c] || 'food';
+    }
+  }
+  return 'food';
+}
+
+
+const S = {rsvp:null, slots:[], chips:[], cond:null, step:0, crew: CREW.map(n => ({key:n, name:n})),
+  /* 1.0.16 item 10: the answer the tap itself saved (null = nothing saved yet). */
+  saved:null, tapSaving:false, tapFailed:false, note:''};
+
+/* 1.0.16 item 10: same copy as src/engine/guestReply.ts (a test keeps them equal). */
+const GUEST_REPLY_COPY = {
+  before: "Tap I'm in, Maybe or Can't. Your answer saves right away.",
+  saving: 'Saving your answer…',
+  failed: "Couldn't save your answer. Tap it again.",
+  savedTail: 'Add a note if you like, then tap Done.',
+  done: 'Done',
+};
+const SAVED_WORD = { in: "you're in", maybe: 'you said maybe', cant: "you can't make it" };
+function guestSavedLine(answer, who){
+  who = String(who || '').trim();
+  const ok = who && !/^a friend$/i.test(who);
+  const sees = ok ? (who + ' sees ' + SAVED_WORD[answer] + '.') : ('Saved: ' + SAVED_WORD[answer] + '.');
+  return ok ? ('Saved. ' + sees + ' ' + GUEST_REPLY_COPY.savedTail) : (sees + ' ' + GUEST_REPLY_COPY.savedTail);
+}
+function guestReplyHint(){
+  if (S.tapSaving) return GUEST_REPLY_COPY.saving;
+  if (S.tapFailed) return GUEST_REPLY_COPY.failed;
+  if (S.saved) return guestSavedLine(S.saved, FROM ? organizerFirst(FROM) : '');
+  return GUEST_REPLY_COPY.before;
+}
+
+/* Same copy rules as the in-app InviteHeroTile (src/engine/organizerNote.ts). */
+function clipNote(t){ return String(t || '').replace(/\s+/g, ' ').trim().slice(0, 120); }
+function organizerFirst(name){
+  const t = String(name || '').trim() || 'A friend';
+  if (/^a friend$/i.test(t)) return t;
+  return t.split(/\s+/)[0];
+}
+function noteFontSize(t){
+  const n = clipNote(t).length;
+  return n <= 40 ? 30 : n <= 60 ? 26 : n <= 80 ? 22 : n <= 100 ? 20 : 18;
+}
+function splitNote(t){
+  const s = clipNote(t);
+  const d = s.match(/^(.*?)\s*([\u2014\u2013]\s*.+)$/u);
+  if (d && d[1].trim()) return { lead: d[1].trim(), accent: d[2].trim() };
+  const h = s.match(/^(.*?)\s+-\s+(.+)$/);
+  if (h && h[1].trim() && h[2].trim()) return { lead: h[1].trim(), accent: '- ' + h[2].trim() };
+  return { lead: s, accent: null };
+}
+function tileCopy(){
+  const note = clipNote(NOTE);
+  const hasNote = !!note;
+  const who = FROM ? organizerFirst(FROM) : '';
+  return { hasNote, who, note };
+}
+/** WRG-046a: never promise a text. Version A copy (Product Ops plan). */
+function gotItLine(){
+  const o = FROM ? organizerFirst(FROM) : '';
+  return (o && !/^a friend$/i.test(o) ? o : 'Whoever invited you')
+    + " will send you the final time and place once it's locked. Nothing else to do.";
+}
+
+function whoLine(){
+  if (FROM){
+    return `${hostAv(FROM,30)}
+          <p style="margin:0;font-size:15px;color:var(--ink)"><b>${esc(FROM)}</b> invited you</p>`;
+  }
+  return `${wrangleLogo(15)}
+          <p style="margin:0;font-size:15px;color:var(--ink)">You're invited</p>`;
+}
+
+// After an RSVP, offer the app by platform. Detection runs in the browser only
+// after a real answer (link-preview crawlers never get here). Nothing is stored.
+// Destinations are intentionally unset until they exist.
+// Rocko 2:11 PM CT Nov 29: tagged so web-invite installs show in Play as utm_source=invite.
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.wrangle&referrer=utm_source%3Dinvite%26utm_campaign%3Dweb-invite';
+const APPLE_WAITLIST_URL = 'https://rockodevelopment.com/wrangle/waitlist/apple/';
+function visitorPlatform(){
+  try{
+    const ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'apple';
+    if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return 'apple'; // iPadOS desktop-mode UA
+    if (/Android/i.test(ua)) return 'android';
+  }catch(e){}
+  return 'other';
+}
+function planLinkHref(){
+  return visitorPlatform() === 'apple' ? APPLE_WAITLIST_URL : PLAY_STORE_URL;
+}
+/* 1.0.16 item 23 (Boardy via Rocko, Dec 6 2026): the plan-by-text link
+   only linked to Play or the waitlist, so it promised texting that did not
+   exist. It stays hidden until plan-by-text (item 22) is live; until then
+   the page has ONE honest ask: Get Wrangle (Android) or the waitlist (iPhone).
+   Flip to true only on Rocko's order, after the Wrangle number is live. */
+const SMS_PLAN_LIVE = false;
+function planByTextLink(){
+  if (!smsPlanLive()) return '';
+  return `<a class="plan-link" href="${esc(smsHref())}" onclick="trackTextPromptTap()">Plan your own in one text</a>`;
+}
+
+/* 1.0.16 item 24 (Boardy via Rocko, Dec 6 2026): the new Got it page, OFF
+   until plan-by-text is live (same SMS_PLAN_LIVE flag, plus a real number).
+   - Main ask: the text prompt (opens Messages to the one Wrangle
+     number with a starter line). Get Wrangle is second, a quiet link.
+   - On Apple devices the waitlist is replaced by "type your number": Scout
+     texts once to start the plan thread (server: sms_start, item 24).
+   No platform names in the copy (SEO Bot rule). Consent line: Counsel review.
+   The reply screen is untouched. */
+const SMS_NUMBER = '';        // the one Wrangle number, E.164. Empty until Rocko buys it.
+const SMS_START_URL = '';     // sms_start Edge Function URL. Empty until deployed.
+const SMS_STARTER = 'Hi Scout! My plan: ';
+function smsPlanLive(){ return SMS_PLAN_LIVE && /^\+[1-9][0-9]{6,14}$/.test(SMS_NUMBER); }
+function smsHref(){ return 'sms:' + SMS_NUMBER + '?&body=' + encodeURIComponent(SMS_STARTER); }
+function gotItSmsFirst(){
+  const play = `<a class="plan-link" id="getWrangleLink" href="${esc(PLAY_STORE_URL)}">Get Wrangle</a>`;
+  if (visitorPlatform() === 'apple') {
+    return `
+      <div class="sms-start" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:300px">
+        <p style="margin:0;font-weight:700;color:var(--ink)">Plan your own in one text</p>
+        <p style="margin:0;color:var(--muted);font-size:13.5px">Type your number and Scout texts you. Reply with the plan, get a link for your group chat.</p>
+        <input id="smsPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" aria-label="Your mobile number" style="width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:16px">
+        <label style="display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12px;color:var(--muted)"><input id="smsConsent" type="checkbox"> <span>Text me about my plan. 18+. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+        <button id="smsStartBtn" class="cta-grad" type="button" onclick="trackTextPromptTap();smsStart()">Text me</button>
+        <p id="smsStatus" role="status" style="margin:0;font-size:13px;color:var(--muted)"></p>
+        <a class="plan-link" id="smsPrompt" href="${esc(smsHref())}" onclick="trackTextPromptTap()">Or text Scout yourself</a>
+      </div>`;
+  }
+  return `
+    <a id="smsPrompt" class="cta-grad" href="${esc(smsHref())}" onclick="trackTextPromptTap()">Plan your own in one text</a>
+    ${play}`;
+}
+/* 1.0.16 item 25: count a tap on the text prompt (reply → tap → crew).
+   A daily count only (count_text_prompt_tap, 0061): no token, no number.
+   Fire-and-forget; a failed count never blocks the tap. */
+function trackTextPromptTap(){
+  try{
+    fetch(SUPABASE_URL + '/rest/v1/rpc/count_text_prompt_tap', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY },
+      body: JSON.stringify({ p_platform: visitorPlatform() }),
+    }).catch(() => {});
+  }catch(e){}
+}
+const SMS_START_COPY = {
+  sending: 'Sending…',
+  sent: 'Check your texts. Scout just sent you one.',
+  badPhone: "That number didn't work. Check it and try again.",
+  consent: 'Tick the box so Scout can text you.',
+  failed: "Couldn't send right now. You can text Scout yourself below.",
+};
+async function smsStart(){
+  const phoneEl = $('#smsPhone'), consentEl = $('#smsConsent'), status = $('#smsStatus');
+  const phone = (phoneEl && phoneEl.value || '').trim();
+  if (!consentEl || !consentEl.checked){ status.textContent = SMS_START_COPY.consent; return; }
+  if (phone.replace(/\D/g, '').length < 10){ status.textContent = SMS_START_COPY.badPhone; return; }
+  if (!SMS_START_URL){ status.textContent = SMS_START_COPY.failed; return; }
+  status.textContent = SMS_START_COPY.sending;
+  try{
+    const res = await fetch(SMS_START_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone, consent: true }) });
+    const j = await res.json().catch(() => ({}));
+    status.textContent = j && j.ok ? SMS_START_COPY.sent : (j && j.result === 'bad_phone' ? SMS_START_COPY.badPhone : SMS_START_COPY.failed);
+  }catch(e){ status.textContent = SMS_START_COPY.failed; }
+}
+function platformCta(){
+  const p = visitorPlatform();
+  // Rocko 2:11 PM CT Nov 29: every guest who replies on the web gets the
+  // Get Wrangle Play button (house cta-grad style); iPhone keeps the waitlist.
+  if (p === 'apple') {
+    return `<a id="platformCta" class="cta-grad" data-platform="apple" href="${esc(APPLE_WAITLIST_URL)}">Join the waitlist</a>`;
+  }
+  return `<a id="platformCta" class="cta-grad" data-platform="android" href="${esc(PLAY_STORE_URL)}">Get Wrangle</a>`;
+}
+
+/* ---- Date-ask note cards (Rocko, Nov 15 2026) ----------------------
+   Date with me / Homecoming / Prom / Dance answer on a handwritten note:
+   "Hey Maya," + the sender's own note (it REPLACES the default question) +
+   [ ] Yes [ ] No + "— Jordan". Same copy as src/engine/dateAsk.ts. */
+const NOTE_CARDS = ['date_ask', 'homecoming', 'prom', 'dance'];
+const NOTE_DEFAULT = {
+  date_ask: 'Do you want to go on a date with me?',
+  homecoming: 'Do you want to go to Homecoming with me?',
+  prom: 'Do you want to go to Prom with me?',
+  dance: 'Do you want to go to the dance with me?',
+};
+function isNoteCard(){ return NOTE_CARDS.indexOf(invitePoster()) >= 0; }
+
+/* ---- WRG-061 parent cards (Nov 28 2026). Same lines as
+   src/engine/parentCards.ts. Never kids' info, never a school name. */
+let PLAN_CATEGORY = '';
+const PARENT_INVITE = {
+  playdate: '{Name} is planning a playdate. Can your family make it?',
+  park_meetup: '{Name} is setting up a park meetup. Can your family come?',
+  kids_birthday: "{Name} is planning a kids' birthday. Can your family make it?",
+  pta_meeting: '{Name} is setting a PTA meeting time. Can you make it?',
+  parents_night_out: "{Name} is planning a parents' night out. Are you in?",
+  family_day: '{Name} is planning a family day out. Can your family come?',
+  team_parents: '{Name} is lining up game day for the team parents. Are you in?',
+  carpool: '{Name} is setting up a pickup swap. Can you take a day?',
+};
+/* WRG-063 (Nov 29 2026): parent invites look and behave like every other
+   invite. Same lines as src/engine/setupFlow.ts. */
+const PARENT_LONG_TITLE = {
+  playdate: ['Plan a playdate'], park_meetup: ['Park meetup'], kids_birthday: ["Kids' birthday"],
+  pta_meeting: ['PTA meeting'], parents_night_out: ["Parents' night out"],
+  family_day: ['Family movie or museum day'], team_parents: ['Sports team snack or game-day crew', 'Game-day crew'],
+  carpool: ['Carpool or pickup swap', 'Pickup swap'],
+};
+const PARENT_INVITE_TITLE = {
+  playdate: 'Playdate', park_meetup: 'Park meetup', kids_birthday: "Kids' birthday",
+  pta_meeting: 'PTA meeting', parents_night_out: "Parents' night out", family_day: 'Family day out',
+  team_parents: 'Game day', carpool: 'Pickup swap',
+};
+const SNACKS_PLANS = ['playdate', 'park_meetup', 'kids_birthday', 'pta_meeting', 'team_parents'];
+const KIDS_PLANS = ['playdate', 'park_meetup', 'kids_birthday', 'family_day', 'team_parents', 'carpool'];
+const SNACKS_LABEL = { provided: 'Snacks provided', bring: 'Bring your own snacks' };
+let SNACKS = '';
+function inviteTitle(){
+  const short = PARENT_INVITE_TITLE[PLAN_CATEGORY];
+  if (short && (!WHAT || (PARENT_LONG_TITLE[PLAN_CATEGORY] || []).indexOf(WHAT) >= 0)) return short;
+  return WHAT || 'A plan';
+}
+// WRG-064 item 12 (Rocko 12:14 PM CT): carpool has no Budget, so no price.
+const NO_PRICE_PLANS = ['carpool'];
+function inviteFirstSub(){
+  if (NO_PRICE_PLANS.indexOf(PLAN_CATEGORY) >= 0) return '';
+  // 1.0.16 item 12: never the "$$ under $50" budget label (Scout's search
+  // budget, not plan copy). Snacks plans keep their snacks line.
+  return SNACKS_PLANS.indexOf(PLAN_CATEGORY) >= 0 ? (SNACKS_LABEL[SNACKS] || '') : '';
+}
+function showsKids(){ return KIDS_PLANS.indexOf(PLAN_CATEGORY) >= 0; }
+function webKids(d){ S.kids = Math.max(0, Math.min(20, (S.kids || 0) + d)); haptic(); render(); }
+function parentInviteLine(){
+  const line = PARENT_INVITE[PLAN_CATEGORY];
+  if (!line) return '';
+  const f = firstName(FROM) && !/^a$/i.test(firstName(FROM)) ? firstName(FROM) : 'A parent';
+  return line.replace('{Name}', f);
+}
+const SCHOOL_WORDS = /\b(?:elementary|middle|high|junior\s+high|intermediate|primary|secondary|grade|grammar|charter|magnet|montessori|prep(?:aratory)?|christian|catholic|parochial|day|public|private)\s+schools?\b|\belementary\b|\bjr\.?\s+high\b|\bjunior\s+high\b|\bisd\b|\bschool\s+district\b|\bpre-?schools?\b|\bpre-?k\b|\bkindergartens?\b|\bmontessori\b/i;
+const SCHOOL_PROPER = /\b[A-Z][\w'.&-]*(?:\s+[A-Z][\w'.&-]*)*\s+School\b|\bSchool\s+of\s+[A-Z]/;
+function looksLikeSchool(t){ t = String(t || ''); return SCHOOL_WORDS.test(t) || SCHOOL_PROPER.test(t); }
+function firstName(n){ return String(n || '').trim().split(/\s+/)[0] || ''; }
+function noteGreeting(){ const f = firstName(TO); return f ? `Hey ${f},` : 'Hey,'; }
+function noteBody(){ return clipNote(NOTE) || NOTE_DEFAULT[invitePoster()] || NOTE_DEFAULT.date_ask; }
+function noteSignoff(){ const f = FROM ? organizerFirst(FROM) : ''; return f && !/^a friend$/i.test(f) ? `\u2014 ${f}` : ''; }
+function noteBox(checked){
+  return `<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 6.5 Q17 4.8 29 6 Q30 17 28.6 28.4 Q17 29.6 5.6 28.6 Q4.2 17 5 6.5Z" fill="none" stroke="#2A2A5A" stroke-width="2.4" stroke-linejoin="round"/>${checked ? '<path d="M8 17 L15 25 L33 -1" fill="none" stroke="#D3264B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</svg>`;
+}
+function noteHtml(){
+  const opt = (v, label) => `<button class="opt" role="checkbox" aria-checked="${S.rsvp===v}" data-answer="${v}" onclick="webRsvp('${v}')">${noteBox(S.rsvp===v)}<span>${label}</span></button>`;
+  const sign = noteSignoff();
+  return `<div class="note" id="noteCard">
+      <p class="hi">${esc(noteGreeting())}</p>
+      <p class="msg" data-note="${NOTE ? 1 : 0}">${esc(noteBody())}</p>
+      <div class="opts">${opt('in', 'Yes')}${opt('no', 'No')}</div>
+      ${sign ? `<p class="sign">${esc(sign)}</p>` : ''}
+    </div>`;
+}
+function renderNote(browser){
+  const when = (SLOTS.length && !isLegacyMultiSlot(SLOTS, PLANNER_STARTS_AT)) ? SLOTS[0] : '';
+  const where = PLACE || WHERE;
+  const who = FROM ? organizerFirst(FROM) : '';
+  browser.innerHTML = `
+    <div class="webbody">
+      <div class="wr-banner" aria-hidden="true">
+        <div class="wr-banner-wash"></div>
+        <img class="wr-banner-ghost" src="adaptive-icon.png" alt="" width="1024" height="1024">
+        <div class="wr-banner-fade"></div>
+      </div>
+      <div class="note-cover">${cover(invitePoster(), WHAT, '', 150, "YOU'RE INVITED", null, coverPhoto())}</div>
+      ${noteHtml()}
+      ${(when || where) ? `<div class="note-meta">
+        ${when ? `<div><b>When</b> ${esc(when)}</div>` : ''}
+        ${where ? `<div><b>Where</b> ${esc(where)}${PLACE_ADDRESS && PLACE_ADDRESS !== PLACE ? ` · ${esc(PLACE_ADDRESS)}` : ''}</div>` : ''}
+      </div>` : ''}
+      <p style="text-align:center;font-size:13px;color:var(--muted);margin:22px 0 10px">Check a box, then tap Send.${who && !/^a friend$/i.test(who) ? ` Only ${esc(who)} sees your answer.` : ''}</p>
+      <button class="btn" onclick="webSubmit()">${S.sending ? 'Sending…' : 'Send my answer'} ${I('send','sm')}</button>
+    </div>`;
+}
+function noteGotItLine(){
+  const o = FROM ? organizerFirst(FROM) : '';
+  const name = o && !/^a friend$/i.test(o) ? o : 'They';
+  return S.rsvp === 'in' ? `You checked Yes. ${name} will see your answer.` : `You checked No. ${name} will see your answer.`;
+}
+
+function heroTile(){
+  const t = tileCopy();
+  if (t.hasNote){
+    // "{Name}'s message", the note as the two-tone headline; no Three taps.
+    const parts = splitNote(t.note);
+    const fs = noteFontSize(t.note);
+    return `<div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">${whoLine()}</div>
+        <p class="pitch" data-note="1" style="font-size:${fs}px;line-height:1.12">${esc(parts.lead)}</p>
+        ${parts.accent ? `<p class="pitch" style="font-size:${fs}px;line-height:1.12;color:#FF5A36">${esc(parts.accent)}</p>` : ''}`;
+  }
+  return `<div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">${whoLine()}</div>
+        <p class="pitch">A few taps</p>
+        <p class="pitch" style="color:#FF5A36">and you're done.</p>`;
+}
+
+/* WRG-050: the guest's link after lock shows the final time and place. */
+function mapsHref(){
+  if (!FINAL) return '';
+  if (FINAL.lat != null && FINAL.lng != null) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(FINAL.lat + ',' + FINAL.lng);
+  const q = [FINAL.place_name, FINAL.address || FINAL.area].filter(Boolean).join(', ');
+  return q ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) : '';
+}
+function renderFinal(browser){
+  if (PLAN_STATUS === 'cancelled'){
+    browser.innerHTML = `
+      <div class="webbody" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px">
+        <div class="wr-banner" aria-hidden="true"><div class="wr-banner-wash"></div>
+          <img class="wr-banner-ghost" src="adaptive-icon.png" alt="" width="1024" height="1024"><div class="wr-banner-fade"></div></div>
+        <h1 style="font-size:24px;color:var(--ink);margin-top:12px">This plan was cancelled</h1>
+        <p style="color:var(--muted);font-size:14.5px;max-width:280px;line-height:1.5;margin:0">${esc(FROM ? organizerFirst(FROM) : 'Whoever invited you')} called it off. Nothing else to do.</p>
+      </div>`;
+    return;
+  }
+  const f = FINAL || {};
+  const where = [f.place_name, f.address || f.area].filter(Boolean).join(' · ');
+  const stops = Array.isArray(f.crawl_stops) && f.crawl_stops.length > 1 ? f.crawl_stops.map(s => s.name).filter(Boolean).join(' → ') : '';
+  const you = MY_STATUS === 'in' ? "You're in." : MY_STATUS === 'maybe' ? 'You said maybe.' : MY_STATUS === 'cant' ? "You said you can't make it." : '';
+  const maps = mapsHref();
+  browser.innerHTML = `
+    <div class="webbody">
+      <div style="margin:0 -20px 0">${cover(invitePoster(), '', '', 170, "IT'S LOCKED", null, coverPhoto())}</div>
+      <div class="final-card" style="margin-top:-18px;position:relative;z-index:3">
+        <p class="eb">THE FINAL PLAN</p>
+        <h2>${esc(WHAT || 'The plan')}</h2>
+        ${f.when_label ? `<div class="final-row"><b>When</b><span>${esc(f.when_label)}</span></div>` : ''}
+        ${where ? `<div class="final-row"><b>Where</b><span>${esc(where)}</span></div>` : ''}
+        ${stops ? `<div class="final-row"><b>Stops</b><span>${esc(stops)}</span></div>` : ''}
+        ${f.crawl_start_label ? `<div class="final-row"><b>Start</b><span>${esc(f.crawl_start_label)}</span></div>` : ''}
+        ${NOTE ? `<div class="final-row"><b>${esc(FROM ? organizerFirst(FROM) : 'Note')}</b><span>${esc(clipNote(NOTE))}</span></div>` : ''}
+        ${you ? `<p class="final-you">${you}</p>` : ''}
+      </div>
+      ${maps ? `<div style="display:flex;justify-content:center;margin-top:18px"><a class="cta-grad" href="${esc(maps)}">Directions</a></div>` : ''}
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px">
+        ${planByTextLink()}
+        ${platformCta()}
+      </div>
+    </div>`;
+}
+
+function render(){
+  const browser = $('#browser');
+  if (S.step === 2){ renderFinal(browser); return; }
+  if (S.step === 1){
+    const hello = TO ? `Got it, ${esc(TO)}!` : 'Got it!';
+    browser.innerHTML = `
+      <div class="webbody" style="display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:16px">
+        <div class="wr-banner" aria-hidden="true">
+          <div class="wr-banner-wash"></div>
+          <img class="wr-banner-ghost" src="adaptive-icon.png" alt="" width="1024" height="1024">
+          <div class="wr-banner-fade"></div>
+        </div>
+        <h1 style="font-size:26px;color:var(--ink);margin-top:12px">${hello}</h1>
+        <p style="color:var(--muted);font-size:14.5px;max-width:280px;line-height:1.5;margin:0">${esc(isNoteCard() ? noteGotItLine() : gotItLine())}</p>
+        ${smsPlanLive() ? gotItSmsFirst() : `${planByTextLink()}${platformCta()}`}
+      </div>`;
+    return;
+  }
+
+  if (isNoteCard()){ renderNote(browser); return; }
+  const title = inviteTitle();
+  // 1.0.16 item 11: the date sits directly under the title (it was below the answer buttons).
+  const when = (!isLegacyMultiSlot(SLOTS, PLANNER_STARTS_AT) && SLOTS.length) ? SLOTS[0] : '';
+  const sub = [when, inviteFirstSub(), PLACE || WHERE].filter(Boolean).join(' · ');
+  const outNote = FROM
+    ? `No stress — Scout will tell ${esc(FROM)} you're out and plan around you.`
+    : `No stress — Scout will say you're out and plan around you.`;
+
+  browser.innerHTML = `
+    <div class="webbody">
+      <div style="margin:0 -20px 0">
+        ${cover(invitePoster(), title, sub, 196, "YOU'RE INVITED", null, coverPhoto(), true)}
+      </div>
+      <div class="herocard" style="margin-left:-4px;margin-right:-4px">
+        ${heroTile()}
+      </div>
+      <div style="height:20px"></div>
+
+      <p style="font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 10px;color:var(--ink)">Are you in?</p>
+      <div style="display:flex;gap:9px;margin-bottom:22px">
+        <button class="big3 yes ${S.rsvp==='in'?'on':''}" onclick="webRsvp('in')">I'm in</button>
+        <button class="big3 maybe ${S.rsvp==='maybe'?'on':''}" onclick="webRsvp('maybe')">Maybe</button>
+        <button class="big3 no ${S.rsvp==='no'?'on':''}" onclick="webRsvp('no')">Can't</button>
+      </div>
+      ${S.rsvp === 'in' && showsKids() ? `
+        <div style="margin:-8px 0 22px">
+          <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.45">Kids coming with your family (optional). Number only. Please don't add names or photos.</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+            <button class="slot" style="width:44px;flex:0 0 44px" aria-label="One fewer kid" onclick="webKids(-1)">−</button>
+            <b style="min-width:24px;text-align:center;font-size:17px;color:var(--ink)">${S.kids || 0}</b>
+            <button class="slot" style="width:44px;flex:0 0 44px" aria-label="One more kid" onclick="webKids(1)">+</button>
+          </div>
+        </div>` : ''}
+
+      ${S.rsvp === 'no' ? `
+        <div style="background:var(--surface);border-radius:16px;padding:16px;margin-bottom:22px;box-shadow:var(--shadow)">
+          <p style="margin:0;font-size:14px;line-height:1.5;color:var(--ink)">${outNote}</p>
+        </div>` : `
+        ${PLACE && PLACE_ADDRESS && PLACE_ADDRESS !== PLACE ? `
+        <div style="margin-bottom:22px">
+          <p style="margin:0 0 4px;font-size:12.5px;color:var(--muted)">Where</p>
+          <p style="margin:0;font-size:14.5px;color:var(--ink)">${esc(PLACE_ADDRESS)}</p>
+        </div>` : ''}
+        ${isLegacyMultiSlot(SLOTS, PLANNER_STARTS_AT) && SLOTS.length ? `
+        <p style="font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 10px;color:var(--ink)">Time</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px">
+          ${SLOTS.map((label, i)=>`<button class="slot ${S.slots.includes(i)?'on':''}" onclick="webSlot(${i})">${esc(label)}</button>`).join('')}
+        </div>` : ''}`}
+
+      ${S.rsvp === 'in' && CREW.length ? `
+        <p style="font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 4px;color:var(--ink)">Any strings attached?</p>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Scout sorts this out. Nobody in the group sees it.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px">
+          <button class="wchip ${!S.cond?'on':''}" onclick="webCond(null)">I'm just in</button>
+          ${CREW.map((name, n)=>
+            `<button class="wchip ${S.cond&&S.cond.type==='person'&&S.cond.key===name?'on':''}"
+              onclick="webCondPerson(${n})">Only if ${esc(name)}'s in</button>`).join('')}
+        </div>` : ''}
+
+      <p style="font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 4px;color:var(--ink)">Anything I should know?</p>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Only ${FROM ? organizerFirst(FROM) : 'the organizer'} sees this, not the group.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        ${webChips().map(c=>
+          `<button class="wchip ${S.chips.includes(c)?'on':''}" data-chip="${esc(c)}" onclick="webChip(this.getAttribute('data-chip'))">${esc(c)}</button>`).join('')}
+      </div>
+      <input id="webnote" placeholder="anything else?" value="${esc(S.note || '')}" oninput="S.note=this.value" style="width:100%;border:0;outline:0;background:var(--surface);border-radius:14px;padding:13px 14px;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--line);margin-bottom:20px">
+      <p id="guestReplyHint" style="text-align:center;font-size:13px;color:${S.tapFailed ? 'var(--red, #E5484D)' : 'var(--muted)'};margin:0 0 10px">${esc(!rideDriveReady() ? 'Pick Need a ride or Can drive.' : guestReplyHint())}</p>
+      <button class="btn" style="${S.saved && !S.tapSaving && rideDriveReady() ? '' : 'opacity:.45'}" ${S.saved && !S.tapSaving && rideDriveReady() ? '' : 'disabled'} onclick="webSubmit()">${S.sending ? 'Saving…' : GUEST_REPLY_COPY.done}</button>
+      <p style="text-align:center;font-size:12px;color:var(--muted);margin:12px 0 0">Takes about 15 seconds.</p>
+    </div>`;
+}
+
+/** Planner-set time (plans.planner_starts_at, usually one slot) shows one
+ *  fixed When line. Older multi-slot plans keep the "When works?" vote. */
+function isLegacyMultiSlot(slots, plannerStartsAt){
+  if (plannerStartsAt) return false;
+  const list = Array.isArray(slots) ? slots.filter(s => s && String(s).trim()) : [];
+  return list.length > 1;
+}
+function guestSlotsToSubmit(status, slots, picked, plannerStartsAt){
+  if (status === 'cant' || !status) return [];
+  const list = Array.isArray(slots) ? slots : [];
+  if (isLegacyMultiSlot(list, plannerStartsAt)) return (picked || []).slice();
+  if (!list.length) return [0];
+  return list.map((_, i) => i);
+}
+
+function webRsvp(v){ S.rsvp=v; if(v!=='in'){ S.slots = v==='no'?[]:S.slots; S.cond=null; } haptic(); if (isNoteCard()) { render(); return; } webSaveTap(v); }
+/* 1.0.16 item 10: the I'm in / Maybe / Can't tap saves the reply right away. */
+async function webSaveTap(v){
+  if (S.sending) return;
+  S.tapSaving = true; S.tapFailed = false; render();
+  const ok = await sendReply(v === 'no' ? 'cant' : v);
+  S.tapSaving = false;
+  if (ok) { S.saved = v === 'no' ? 'cant' : v; MY_STATUS = S.saved; } else { S.tapFailed = true; }
+  render();
+}
+function webCond(c){ S.cond = c; haptic(); render(); }
+function webCondPerson(n){
+  const c = (S.crew || [])[n];
+  webCond(c ? {type:'person', key:c.key} : null);
+}
+function webSlot(i){ const a=S.slots, k=a.indexOf(i); k>=0?a.splice(k,1):a.push(i); render(); }
+/* WRG-064 item 19: parent invites show only the chips that fit the event
+   (copy of src/engine/inviteChips.ts PARENT_INVITE_CHIPS; a test keeps them equal).
+   Normal invites keep their three chips. */
+
+/* Item 28: event-aware presets (copy of src/engine/inviteChips.ts). A test keeps them equal.
+   Need a ride / Can drive on every event. At most 3 presets on top of that pair. */
+const EVENT_PRESET = {
+  food: ['Food allergy','Vegetarian','$ keep it cheap'],
+  running: ['Running late','Easy pace','Going the distance'],
+  fitness: ["I'll be late"],
+  ticket: ['$ keep it cheap',"I'll be late"],
+  meeting: ["I'll be late"],
+  default: ['$ keep it cheap',"I'll be late"],
+};
+const EVENT_GROUP = {
+  tacos:'food', pizza:'food', food:'food', coffee:'food', bbq:'food', picnic:'food', friendsgiving:'food', tailgate:'food',
+  sports:'fitness', gym:'fitness', tennis:'fitness', basketball:'fitness', golf:'fitness', outdoors:'fitness', pool:'fitness',
+  movie:'ticket', movies:'ticket', watch_party:'ticket', bowling:'ticket', bar:'ticket', club:'ticket', karaoke:'ticket',
+  formal:'ticket', bachelor:'ticket', bachelorette:'ticket', date_dash:'ticket', party:'ticket', celebration:'ticket',
+  graduation:'ticket', homecoming:'ticket', prom:'ticket', dance:'ticket', baby_shower:'ticket', games:'ticket',
+  study:'meeting', book_club:'meeting', bible_study:'meeting', choir:'meeting', club_meeting:'meeting', finals_break:'meeting',
+  smoke_session:'meeting',
+};
+const RUNNING_RE = /\b(runs?|running|runner|5k|10k|half[-\s]?marathon|marathons?|jogs?|jogging)\b/i;
+function eventGroup(cat, title){
+  if (RUNNING_RE.test(title || '') || RUNNING_RE.test(cat || '')) return 'running';
+  return EVENT_GROUP[cat] || 'default';
+}
+const NOTE_CHIPS = ['Food allergy','Easy pace','Going the distance','Running late',"I'll be late"];
+const PARENT_CHIPS = {"playdate":["Nut allergy","Vegetarian","Gluten-free","Need a ride","Can drive"],"park_meetup":["Nut allergy","Vegetarian","Gluten-free","Need a ride","Can drive"],"kids_birthday":["Nut allergy","Vegetarian","Gluten-free","Need a ride","Can drive"],"pta_meeting":["Vegetarian","Gluten-free","Need a ride","Can drive"],"parents_night_out":["$ keep it cheap","Vegetarian","Gluten-free","Need a ride","Can drive"],"family_day":["$ keep it cheap","Need a ride","Can drive"],"team_parents":["Nut allergy","Vegetarian","Gluten-free","Need a ride","Can drive"],"carpool":["Need a ride","Can drive"]};
+function webChips(){
+  if (PARENT_CHIPS[PLAN_CATEGORY]) return PARENT_CHIPS[PLAN_CATEGORY];
+  return (EVENT_PRESET[eventGroup(PLAN_CATEGORY, WHAT)] || EVENT_PRESET.default).concat(['Need a ride','Can drive']);
+}
+const WEB_DIET = {'Vegetarian':'vegetarian','Vegan':'vegan','Gluten-free':'gluten_free','Nut allergy':'nut_allergy'};
+function webChip(c){
+  const on = (S.chips || []).indexOf(c) >= 0;
+  const other = c === 'Need a ride' ? 'Can drive' : c === 'Can drive' ? 'Need a ride' : '';
+  S.chips = (S.chips || []).filter(x => x !== c && x !== other);
+  if (!on) S.chips.push(c);
+  render();
+}
+function rideDriveReady(){
+  const shown = webChips();
+  if (shown.indexOf('Need a ride') < 0 || shown.indexOf('Can drive') < 0) return true;
+  if (!S.rsvp || S.rsvp === 'no') return true;
+  const n = ['Need a ride','Can drive'].filter(c => (S.chips || []).indexOf(c) >= 0).length;
+  return n === 1;
+}
+const SUPABASE_URL = 'https://xpyamhmezcsvwykquvcq.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhweWFtaG1lemNzdnd5a3F1dmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MzU2NzQsImV4cCI6MjEwOTUxMTY3NH0.eV-XKqIJAaf0TqH5AFvfBvPHbBJAVUSnip81_UwybZ0';
+const TOKEN_RE = /^[A-Za-z0-9_-]{20,}$/;
+
+function inviteToken(){
+  const q = (new URLSearchParams(location.search).get('token') || '').trim();
+  if (TOKEN_RE.test(q)) return q;
+  const parts = String(location.pathname || '').split('/').filter(Boolean);
+  if (parts[0] && parts[0].toLowerCase() === 'wrangle') parts.shift();
+  if (parts.length !== 1) return '';
+  let candidate = parts[0];
+  try { candidate = decodeURIComponent(candidate); } catch (e) {}
+  return TOKEN_RE.test(candidate) ? candidate : '';
+}
+
+function priceFromParsed(parsed){
+  if (!parsed || typeof parsed !== 'object') return '';
+  const level = Number(parsed.budgetLevel);
+  const cap = Number(parsed.budgetCap);
+  const dollars = (level > 0 && level <= 3) ? '$'.repeat(level) : '';
+  const capText = cap > 0 ? ('under $' + cap) : '';
+  if (dollars && capText) return dollars + ' ' + capText;
+  return dollars || capText;
+}
+
+const VENUE_PHOTO_RE = /^places\/[A-Za-z0-9_~-]+(?:\.[A-Za-z0-9_~-]+)*\/photos\/[A-Za-z0-9_~-]+(?:\.[A-Za-z0-9_~-]+)*$/;
+function venuePhotoUrl(name){
+  if (typeof name !== 'string' || name.indexOf('..') >= 0 || !VENUE_PHOTO_RE.test(name)) return '';
+  return SUPABASE_URL + '/functions/v1/venue_photo?name=' + encodeURIComponent(name);
+}
+
+/** invite_final_by_token (0042): note, photo, and the final plan once locked.
+ *  An older backend without it just leaves the page as it was. */
+async function hydrateFinal(token){
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/invite_final_by_token', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json', 'Accept': 'application/json',
+        'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ p_token: token }),
+    });
+    if (!res.ok) return false;
+    const v = await res.json();
+    if (!v || typeof v !== 'object') return false;
+    if (v.organizer_name) FROM = _nm(v.organizer_name, 40);
+    if (v.invitee_name) TO = _nm(v.invitee_name, 40);
+    if (v.activity_label) WHAT = _nm(v.activity_label, 80);
+    if (v.poster && !POSTER_KEY) POSTER_KEY = _nm(v.poster, 40).toLowerCase();
+    if (v.organizer_note) NOTE = clipNote(v.organizer_note);
+    const photo = venuePhotoUrl(v.photo_name);
+    if (photo) PHOTO_URL = photo;
+    PLAN_STATUS = String(v.plan_status || '');
+    MY_STATUS = String(v.invitee_status || '');
+    if (v.final && typeof v.final === 'object') FINAL = v.final;
+    if (PLAN_STATUS === 'cancelled' || FINAL) S.step = 2;
+    return true;
+  } catch (e) { return false; }
+}
+
+/** 1.0.16 item 11: host first name + photo (0057). An older backend leaves initials. */
+async function hydrateHost(token){
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/invite_host_by_token', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json', 'Accept': 'application/json',
+        'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ p_token: token }),
+    });
+    if (!res.ok) return;
+    const v = await res.json();
+    if (v && typeof v === 'object') HOST_PHOTO = safeHostPhotoUrl(v.avatarUrl);
+  } catch (e) {}
+}
+
+async function hydrateFromServer(){
+  const token = inviteToken();
+  if (!token) return;
+  const finalP = hydrateFinal(token);
+  const hostP = hydrateHost(token);
+  const styleP = hydrateStyle(token);
+  await (async function(){ try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/invite_by_token', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ p_token: token }),
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    const row = Array.isArray(rows) ? rows[0] : rows;
+    if (!row) return;
+    if (row.organizer_name) FROM = _nm(row.organizer_name, 40);
+    if (row.invitee_name) TO = _nm(row.invitee_name, 40);
+    const parsed = row.parsed && typeof row.parsed === 'object' ? row.parsed : {};
+    if (parsed.activityLabel) WHAT = _nm(parsed.activityLabel, 80);
+    if (parsed.area) WHERE = _nm(parsed.area, 80);
+    const priced = priceFromParsed(parsed);
+    if (priced) PRICE = priced;
+    if (parsed.poster) POSTER_KEY = _nm(parsed.poster, 40).toLowerCase();
+    if (parsed.category) PLAN_CATEGORY = _nm(parsed.category, 40).toLowerCase();
+    if (parsed.snacks === 'provided' || parsed.snacks === 'bring') SNACKS = parsed.snacks;
+    if (parsed.organizerNote) NOTE = clipNote(parsed.organizerNote);
+    if (parsed.locationMode === 'planner-address' || String(row.custom_address || parsed.customAddress || '').trim()) PRIVATE_PLACE = true;
+    if (parsed.pickedVenue && typeof parsed.pickedVenue === 'object') {
+      if (parsed.pickedVenue.name) PLACE = _nm(parsed.pickedVenue.name, 80);
+      if (parsed.pickedVenue.address) PLACE_ADDRESS = _nm(parsed.pickedVenue.address, 120);
+      const pvPhoto = venuePhotoUrl(parsed.pickedVenue.photoName);
+      if (pvPhoto && !PHOTO_URL) PHOTO_URL = pvPhoto;
+    }
+    // WRG-061: never a school name or photo on the web invite.
+    if (looksLikeSchool(PLACE)) { PLACE = WHAT; PHOTO_URL = ''; }
+    if (looksLikeSchool(WHERE)) WHERE = '';
+    if (looksLikeSchool(PLACE_ADDRESS)) PLACE_ADDRESS = String(PLACE_ADDRESS).split(',').map(function(p){ return p.trim(); }).filter(function(p){ return p && !looksLikeSchool(p); }).join(', ');
+    PLANNER_STARTS_AT = (row.planner_starts_at ? String(row.planner_starts_at) : '');
+    if (Array.isArray(row.candidate_slots) && row.candidate_slots.length) {
+      SLOTS = row.candidate_slots.map(function(s){
+        return _nm(s && (s.label || s.short), 40);
+      }).filter(Boolean).slice(0, 8);
+    }
+    if (Array.isArray(row.crew_names)) {
+      CREW = row.crew_names.map(function(n){ return _nm(n, 40); }).filter(Boolean).slice(0, 8);
+    }
+    S.crew = CREW.map(function(n){ return { key:n, name:n }; });
+    if (TO) document.title = TO + (FROM ? (', ' + FROM + ' invited you') : ", you're invited");
+  } catch (e) {} })();
+  await finalP;
+  await hostP;
+  await styleP;
+  render();
+}
+
+function replyNote(){
+  const typed = ((document.getElementById('webnote') || {}).value || '').trim();
+  const who = (S.cond && S.cond.type === 'person' && S.cond.key) ? String(S.cond.key) : '';
+  const cond = who ? ('Only if ' + who + ' is in') : '';
+  const extra = (S.chips || []).filter(c => NOTE_CHIPS.indexOf(c) >= 0).join(' · ');
+  const note = [cond && typed ? (cond + '. ' + typed) : (cond || typed), extra].filter(Boolean).join(' · ');
+  return note ? note.slice(0, 500) : null;
+}
+
+/** One respond_by_token call with the current answer and extras. true when saved. */
+async function sendReply(status){
+  const token = inviteToken();
+  if (!token){
+    toast("This invite link is missing its code. Ask them to send it again.");
+    return false;
+  }
+  const chips = S.chips || [];
+  const payload = {
+    p_token: token,
+    p_status: status,
+    p_slots: guestSlotsToSubmit(status, SLOTS, S.slots, PLANNER_STARTS_AT),
+    p_budget: chips.indexOf('$ keep it cheap') >= 0 ? 1 : null,
+    p_diet: chips.map(function(c){ return WEB_DIET[c]; }).filter(Boolean),
+    p_transport: chips.indexOf('Can drive') >= 0 ? 'drives'
+      : chips.indexOf('Need a ride') >= 0 ? 'needs_ride'
+      : null,
+    p_note: replyNote(),
+  };
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/respond_by_token', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) return false;
+    // WRG-063: a family's own kids count on I'm in (count only, best effort).
+    if (showsKids()){
+      try {
+        await fetch(SUPABASE_URL + '/rest/v1/rpc/set_invite_kids_by_token', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json', 'Accept': 'application/json',
+            'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          },
+          body: JSON.stringify({ p_token: token, p_count: status === 'in' ? (S.kids || 0) : 0 }),
+        });
+      } catch (e) {}
+    }
+    return true;
+  } catch (e){
+    return false;
+  }
+}
+
+/** Done: re-saves the same answer with the optional note / chips / kids, then the Got it page.
+ *  Note cards (date-ask Yes / No) still send here on their own Send button. */
+async function webSubmit(){
+  if (!S.rsvp) return toast(isNoteCard() ? 'Check Yes or No first' : "Pick In, Maybe or Can't first");
+  if (!isNoteCard() && !rideDriveReady()) return toast('Pick Need a ride or Can drive.');
+  if (S.sending) return;
+  S.sending = true;
+  render();
+  const status = S.rsvp === 'no' ? 'cant' : S.rsvp;
+  const ok = await sendReply(status);
+  S.sending = false;
+  if (!ok){ toast("Couldn't send, try again"); render(); return; }
+  S.step = 1; haptic(); render();
+}
+
+let toastT;
+function toast(msg){
+  let t = $('#toast');
+  if (!t){
+    t = document.createElement('div'); t.id='toast'; t.setAttribute('role','status');
+    t.style.cssText = 'position:absolute;left:18px;right:18px;bottom:96px;z-index:80;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:16px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;transition:opacity .2s,transform .2s;transform:translateY(8px);text-align:center';
+    $('#phone').appendChild(t);
+  }
+  t.textContent = msg;
+  requestAnimationFrame(()=>{ t.style.opacity='1'; t.style.transform='none'; });
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateY(8px)'; }, 2400);
+}
+
+render();
+hydrateFromServer();
+
+/* WRG-065 fix 4 (Rocko 7:22 PM CT): while the guest hasn't answered, keep
+   checking the plan. If the host cancels it, the page switches to the
+   cancelled card by itself and the answer buttons go away. */
+(function watchForCancel(){
+  const token = inviteToken();
+  if (!token) return;
+  async function check(){
+    if (S.step !== 0 || S.sending || PLAN_STATUS === 'cancelled') return;
+    if (MY_STATUS && MY_STATUS !== 'no_response') return;
+    const step = S.step;
+    await hydrateFinal(token);
+    if (PLAN_STATUS === 'cancelled') { S.step = 2; render(); }
+    else S.step = step;
+  }
+  setInterval(check, 10000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) check(); });
+})();
+</script>
+
+
+<script>
+/* Guest language: es when the browser, ?lang=es, or a saved choice says so. */
+(function(){
+  var KEY = 'wrangle.lang';
+  var ES = {
+    "Are you in?": "¿Te apuntas?",
+    "I'm in": "Voy",
+    "Maybe": "Tal vez",
+    "Can't": "No puedo",
+    "Time": "Hora",
+    "When": "Cuándo",
+    "Where": "Dónde",
+    "anything else?": "¿algo más?",
+    "Anything I should know?": "¿Algo que deba saber?",
+    "Send to Scout": "Enviar a Scout",
+    "Sending to Scout…": "Enviando a Scout…",
+    "Saving…": "Guardando…",
+    "Got it!": "Listo!",
+    "Takes about 15 seconds.": "Toma unos 15 segundos.",
+    "That took about 15 seconds.": "Eso tomó unos 15 segundos.",
+    "YOU'RE INVITED": "TE INVITAN",
+    "Get Wrangle": "Descargar Wrangle",
+    "Join the waitlist": "Únete a la lista de espera",
+    "Need a ride": "Necesito que me lleven",
+    "Can drive": "Puedo manejar",
+    "Vegetarian": "Vegetariano",
+    "Vegan": "Vegano",
+    "Gluten-free": "Sin gluten",
+    "Food allergy": "Alergia alimentaria",
+    "Nut allergy": "Alergia a los frutos secos",
+    "$ keep it cheap": "$ que sea barato",
+    "Running late": "Voy tarde",
+    "I'll be late": "Llegaré tarde",
+    "Easy pace": "Ritmo suave",
+    "Going the distance": "Aguanto la distancia",
+    "Pick Need a ride or Can drive.": "Elige Necesito que me lleven o Puedo manejar.",
+    "I'm just in": "Solo confirmo que voy",
+    "Any strings attached?": "¿Alguna condición?",
+    "Scout sorts this out. Nobody in the group sees it.": "Scout lo resuelve. Nadie del grupo lo ve.",
+    "One fewer kid": "Un niño o niña menos",
+    "One more kid": "Un niño o niña más",
+    "This link isn't working": "Este enlace no funciona",
+    "This plan was cancelled": "Este plan se canceló",
+    "Directions": "Cómo llegar",
+    "Yes": "Sí",
+    "No": "No"
+  };
+  function primary(tag){
+    return String(tag || '').toLowerCase().replace(/_/g,'-').split('-')[0];
+  }
+  function detect(){
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q === 'es' || q === 'en') { localStorage.setItem(KEY, q); return q; }
+      var saved = localStorage.getItem(KEY);
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch (e) {}
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) if (primary(list[i]) === 'es') return 'es';
+    return 'en';
+  }
+  var lang = detect();
+  function tr(text){
+    if (lang !== 'es' || !text) return text;
+    var trimmed = String(text).trim();
+    if (ES[trimmed]) return String(text).replace(trimmed, ES[trimmed]);
+    var m = trimmed.match(/^Got it, (.+)!$/);
+    if (m) return 'Listo, ' + m[1] + '!';
+    m = trimmed.match(/^Only (.+) sees this, not the group\.$/);
+    if (m) return 'Solo ' + m[1] + ' ve esto, no el grupo.';
+    m = trimmed.match(/^No stress — Scout will tell (.+) you're out and plan around you\.$/);
+    if (m) return 'Sin problema. Scout le dirá a ' + m[1] + ' que no puedes ir y planeará sin ti.';
+    m = trimmed.match(/^Only if (.+)'s in$/);
+    if (m) return 'Solo si ' + m[1] + ' va';
+    m = trimmed.match(/^(.+) called it off\. Nothing else to do\.$/);
+    if (m) return m[1] + ' lo canceló. No hay nada más que hacer.';
+    m = trimmed.match(/^(.+) will send you the final time and place once it's locked\. Nothing else to do\.$/);
+    if (m) return m[1] + ' te enviará la hora y el lugar finales cuando el plan quede cerrado. No tienes que hacer nada más.';
+    return text;
+  }
+  var applying = false;
+  function apply(){
+    if (applying) return;
+    applying = true;
+    try {
+      document.documentElement.lang = lang;
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function(node){
+        var parent = node.parentElement;
+        if (!parent || parent.closest('[data-lang-toggle]')) return;
+        if (parent.id === 'webnote' || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') return;
+        var next = tr(node.nodeValue || '');
+        if (next !== node.nodeValue) node.nodeValue = next;
+      });
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(function(el){
+        var raw = el.getAttribute('data-ph-en') || el.placeholder;
+        if (!el.getAttribute('data-ph-en')) el.setAttribute('data-ph-en', raw);
+        el.placeholder = tr(raw);
+      });
+    } finally { applying = false; }
+  }
+  function choose(next){
+    lang = next;
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    var url = new URL(location.href);
+    url.searchParams.set('lang', next);
+    history.replaceState({}, '', url.toString());
+    apply();
+  }
+  function toggle(){
+    if (document.querySelector('[data-lang-toggle]')) return;
+    var bar = document.createElement('div');
+    bar.setAttribute('data-lang-toggle', '1');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Language');
+    bar.style.cssText = 'position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:90;display:flex;background:rgba(18,16,36,.72);border-radius:999px;padding:3px;border:1px solid rgba(255,255,255,.28)';
+    ['en','es'].forEach(function(code){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = code === 'en' ? 'EN' : 'ES';
+      b.setAttribute('aria-pressed', lang === code ? 'true' : 'false');
+      b.style.cssText = 'min-width:36px;min-height:28px;border:0;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px;background:' + (lang === code ? '#fff' : 'transparent') + ';color:' + (lang === code ? '#171535' : '#fff');
+      b.onclick = function(){ choose(code); };
+      bar.appendChild(b);
+    });
+    var host = document.getElementById('phone') || document.body;
+    host.appendChild(bar);
+  }
+  function hook(){
+    toggle();
+    apply();
+    if (typeof render === 'function' && !render.__i18n) {
+      var orig = render;
+      var wrapped = function(){ var r = orig.apply(this, arguments); apply(); toggle(); return r; };
+      wrapped.__i18n = true;
+      window.render = wrapped;
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook);
+  else hook();
+  window.wrangleGuestLang = { detect: detect, choose: choose };
+})();
+</script>

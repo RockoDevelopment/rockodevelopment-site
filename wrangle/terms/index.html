@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EC">
+<title>Wrangle Terms of Use</title>
+<meta name="description" content="The agreement between you and Rocko Development LLC about the Wrangle app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Wrangle — shared shell for the public pages at rockodevelopment.com/wrangle/.
+ *
+ * These are WRANGLE-branded pages, not Rocko Development ones: the tokens below
+ * are copied from the app's own src/theme/tokens.ts so the policy page, the
+ * terms page and the app look like one product. Keep them in step with that
+ * file — if the app's palette moves, move these.
+ *
+ * Light (cream) is the default, with the app's dark palette under the viewer's
+ * dark setting.
+ */
+:root {
+  --bg:          #F7F4EC;
+  --surface:     #FFFFFF;
+  --surface-2:   #EDE8DC;
+  --ink:         #171535;
+  --muted:       #6A6684;
+  --line:        rgba(23,21,53,0.11);
+  --primary:     #2D2A8C;   /* indigo */
+  --primary-soft:#E6E5F8;
+  --accent:      #FF5A36;   /* coral */
+  --accent-soft: #FFE7E0;
+  --shadow:      rgba(23,21,53,0.09);
+  --max:         720px;
+
+  --font-display: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121024; --surface: #1B1934; --surface-2: #252247;
+    --ink: #F2F0FA; --muted: #A5A1C0; --line: rgba(255,255,255,0.13);
+    --primary: #8E8AFF; --primary-soft: #232150;
+    --accent: #FF6E4E; --accent-soft: #3A1E17;
+    --shadow: rgba(0,0,0,0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121024; --surface: #1B1934; --surface-2: #252247;
+  --ink: #F2F0FA; --muted: #A5A1C0; --line: rgba(255,255,255,0.13);
+  --primary: #8E8AFF; --primary-soft: #232150;
+  --accent: #FF6E4E; --accent-soft: #3A1E17;
+  --shadow: rgba(0,0,0,0.5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- header: the app's mark and wordmark ---------- */
+header.site {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 10;
+}
+header.site .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; padding-block: 14px; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 700; font-size: 19px;
+  color: var(--ink); text-decoration: none; letter-spacing: -0.02em;
+}
+.brand svg { display: block; flex: none; }
+nav.site { display: flex; gap: 18px; flex-wrap: wrap; }
+nav.site a {
+  color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 600;
+}
+nav.site a[aria-current="page"] { color: var(--primary); }
+nav.site a:hover, nav.site a:focus-visible { color: var(--primary); }
+
+/* ---------- document ---------- */
+main { padding-block: 40px 60px; }
+.eyebrow {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(30px, 6vw, 44px); line-height: 1.08;
+  letter-spacing: -0.03em; margin: 0; text-wrap: balance;
+}
+.effective {
+  color: var(--muted); font-size: 14.5px; margin: 14px 0 0;
+  padding-bottom: 24px; border-bottom: 1px solid var(--line);
+}
+h2 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 22px; letter-spacing: -0.015em;
+  margin: 40px 0 12px; scroll-margin-top: 86px;
+}
+p, li { color: var(--ink); }
+p { margin: 0 0 16px; }
+ul { padding-left: 22px; margin: 0 0 16px; }
+li { margin-bottom: 8px; }
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.87em; background: var(--surface-2);
+  padding: 2px 6px; border-radius: 5px; color: var(--primary);
+}
+a { color: var(--primary); text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+
+/* A pulled-out promise — the same card shape the app uses. */
+.callout {
+  background: var(--surface); border-left: 3px solid var(--accent);
+  border-radius: 0 16px 16px 0; padding: 18px 20px; margin: 0 0 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+.callout p:last-child { margin-bottom: 0; }
+
+/* ---------- footer ---------- */
+footer.site {
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding-block: 34px 28px; margin-top: 44px;
+}
+.fgrid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; }
+@media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; gap: 24px; } }
+.fgrid h3 {
+  font-family: var(--font-display); font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  margin: 0 0 12px;
+}
+.fgrid ul { list-style: none; padding: 0; margin: 0; }
+.fgrid li { margin-bottom: 8px; }
+.fgrid a { color: var(--muted); text-decoration: none; font-size: 14.5px; }
+.fgrid a:hover { color: var(--primary); }
+.tagline { color: var(--muted); font-size: 14.5px; margin: 12px 0 0; max-width: 36ch; }
+.legal {
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px;
+}
+
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/wrangle/"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="0" width="26" height="26" rx="6" fill="#2D2A8C"/><ellipse cx="13" cy="12.6" rx="8.2" ry="6.3" fill="none" stroke="#FF5A36" stroke-width="2.5"/><path d="M9.1 12.7 11.7 15.3 17.3 9.5" fill="none" stroke="#FDF8F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Wrangle</a>
+    <nav class="site">
+      <a href="/wrangle/privacy">Privacy</a>
+      <a href="/wrangle/terms" aria-current="page">Terms</a>
+      <a href="mailto:contact@rockodevelopment.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <p class="eyebrow">Wrangle</p>
+  <h1>Terms of Use</h1>
+  <p class="effective">Effective 3 November 2026 · Rocko Development LLC</p>
+
+  <p>These terms are an agreement between you and Rocko Development LLC ("we")
+  about the Wrangle Android app.</p>
+  <p>By using Wrangle you accept these terms. If you do not, please do not use
+  it.</p>
+
+  <h2>The short version</h2>
+  <div class="callout">
+    <p><strong>This version of Wrangle runs entirely on your phone.</strong>
+    There is no account, no server, and nothing is sent anywhere. The
+    invitations and replies you see in the app are simulated locally so you can
+    try the whole flow — no message is sent to anyone, and no real person is
+    contacted.</p>
+  </div>
+
+  <h2>Who can use Wrangle</h2>
+  <div class="callout">
+    <p><strong>You must be 18 or older.</strong> You confirm your age when you
+    set up the app, and Wrangle has no under-18 mode.</p>
+  </div>
+  <p>If you are using Wrangle on behalf of an organisation, you confirm you may
+  bind it to these terms.</p>
+
+  <h2>What this version does</h2>
+  <p>Wrangle helps you think through a plan: you type what you want to do, the
+  app works out candidate times, and it shows you places that fit. It is an
+  organising tool that runs on your device.</p>
+  <p><strong>The people, replies and venues in this version are examples, not
+  real.</strong> The contacts are built in. The replies are generated by the app
+  to demonstrate how a round-up behaves. The venues are invented and are not
+  real businesses — do not rely on any name, price, rating or address shown.</p>
+  <p><strong>We do not send messages on your behalf.</strong> Nothing in this
+  version contacts anyone.</p>
+  <p><strong>We do not make bookings or take payments on your behalf.</strong></p>
+  <p><strong>You are responsible for your plans.</strong> Who you meet, where
+  you go, and what happens there is up to you.</p>
+
+  <h2>Your data</h2>
+  <p>Everything you create stays in your phone's app storage. We do not receive
+  it and cannot retrieve it. Uninstalling the app deletes it. See the
+  <a href="/wrangle/privacy">Privacy Policy</a>.</p>
+  <p>What you write stays yours. Because nothing leaves your device in this
+  version, you are not granting us any licence over it.</p>
+
+  <h2>Wrangle+ subscriptions</h2>
+  <div class="callout">
+    <p><strong>Wrangle+ is coming soon.</strong> The current release contains no
+    billing: nothing in the app can charge you, and no payment details are
+    collected. This section describes how Wrangle+ will work when it is switched
+    on, and takes effect only from the day it becomes available to buy.</p>
+  </div>
+  <p>Wrangle+ will be billed through Google Play at $4.99 per month or $39.99
+  per year, as selected at purchase. New subscribers may be offered a 7-day free
+  trial; at the end of the trial the subscription converts to a paid
+  subscription at the price shown, unless cancelled at least 24 hours
+  beforehand.</p>
+  <p>Subscriptions renew automatically at the end of each billing period. Your
+  Google Play account is charged for renewal within 24 hours of the end of the
+  current period, at the price then shown for your plan. You can cancel at any
+  time in Google Play → Payments &amp; subscriptions; cancellation takes effect
+  at the end of the current billing period, and you keep Wrangle+ features until
+  then. We cannot cancel or refund a subscription on your behalf — refunds are
+  handled by Google Play under its refund policy.</p>
+  <p>If we change the price of a subscription we will tell you in advance and
+  ask you to accept the new price before it applies to your renewal. Free-trial
+  eligibility is limited to one per account.</p>
+  <p>The free tier includes up to 3 active plans and 2 crews. If we change what
+  the free tier includes, existing content stays accessible.</p>
+
+  <h2>When the hosted service launches</h2>
+  <div class="callout">
+    <p><strong>None of this section is in effect yet.</strong> It describes
+    terms that will apply when the hosted service is switched on. We will update
+    these terms, change the effective date, and tell you in the app before any
+    of it applies to you.</p>
+  </div>
+  <p>A future release will add an account and a server, so your friends can
+  reply to an invitation without installing anything. At that point:</p>
+  <ul>
+    <li><strong>Your account.</strong> You would keep your phone and your
+    account secure, and tell us promptly at
+    <a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a>
+    if someone else got access to it. You would be responsible for what happens
+    on your account.</li>
+    <li><strong>Inviting people.</strong> When you invite someone you would
+    confirm you have their phone number legitimately and that they would
+    reasonably expect to hear from you about a plan. Invitations would be sent
+    from your own phone and your own number — we would not send bulk messages on
+    your behalf. You would not use Wrangle to contact people who have asked you
+    not to.</li>
+    <li><strong>Response pages</strong> at <code>rockodevelopment.com/w/…</code>
+    would let an invited person reply without an account. Replying would be
+    subject to these terms.</li>
+    <li><strong>Your content.</strong> You would give us permission to store
+    what you write, show it to the people you are planning with, and process it
+    to run the service, including sending your typed request to an AI provider
+    to interpret it. That permission would end when you delete the content or
+    your account, except for copies we must keep by law or in backups for a
+    limited period.</li>
+    <li><strong>AI.</strong> An AI model would read what you typed and word the
+    agent's updates. Decisions — which time wins, who counts as attending, how
+    venues rank — would be made by our own rules, not the model. AI output can
+    be wrong; you would check the plan before relying on it.</li>
+    <li><strong>Real venues.</strong> Venue information would come from third
+    parties and could be out of date. We would not guarantee that a venue is
+    open, available, accurately described, priced as shown, or suitable for you.
+    Any reservation would be between you and the venue.</li>
+  </ul>
+
+  <h2>Acceptable use</h2>
+  <p>Do not use Wrangle to harass, threaten, or deceive anyone; to break the
+  law; to get around a limit, a cap, or a payment; to access it by automated
+  means without our permission; or to probe, tamper with, or interfere with the
+  app. We may suspend or close an account that does, once accounts exist.</p>
+
+  <h2>Availability</h2>
+  <p>We try to keep Wrangle working but we do not promise it will always be
+  available, uninterrupted, or error-free. We may change, suspend, or stop
+  features. If we stop a paid feature you are using, we will refund the unused
+  part of your subscription period.</p>
+
+  <h2>Ending it</h2>
+  <p>You may stop using Wrangle at any time by uninstalling it, which also
+  deletes your data. We may stop distributing or supporting the app, and once
+  accounts exist we may suspend or close one if you break these terms, if we
+  must for legal reasons, or if we stop operating the service. We will give
+  reasonable notice unless the circumstances do not allow it.</p>
+
+  <h2>Disclaimers and liability</h2>
+  <p>To the fullest extent the law allows, Wrangle is provided "as is" and we
+  disclaim implied warranties. Nothing in these terms limits liability for death
+  or personal injury caused by negligence, for fraud, or for anything else that
+  cannot lawfully be limited.</p>
+  <p>Subject to that, we are not liable for indirect or consequential loss, and
+  our total liability to you for any claim is limited to the greater of the
+  amount you paid us in the 12 months before the claim, or $50.</p>
+  <p>Some places do not allow these limits, in which case they do not apply to
+  you.</p>
+
+  <h2>Changes to these terms</h2>
+  <p>If we make a significant change — in particular, switching on the hosted
+  service described above — we will update this page, change the effective date,
+  and tell you in the app before it takes effect. Continuing to use Wrangle
+  after that means you accept the new terms.</p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the State of Texas, United States,
+  without regard to conflict-of-laws rules. This does not take away consumer
+  rights you have under the law of the place where you live.</p>
+
+  <h2>Contact</h2>
+  <p>Rocko Development LLC —
+  <a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a></p>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/wrangle/"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="0" width="26" height="26" rx="6" fill="#2D2A8C"/><ellipse cx="13" cy="12.6" rx="8.2" ry="6.3" fill="none" stroke="#FF5A36" stroke-width="2.5"/><path d="M9.1 12.7 11.7 15.3 17.3 9.5" fill="none" stroke="#FDF8F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Wrangle</a>
+        <p class="tagline">You say it once. Scout handles the rest.</p>
+      </div>
+      <div>
+        <h3>Wrangle</h3>
+        <ul>
+          <li><a href="/wrangle/privacy">Privacy Policy</a></li>
+          <li><a href="/wrangle/terms">Terms of Use</a></li>
+          <li><a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Wrangle is made by Rocko Development LLC · © 2026</span>
+      <a href="https://rockodevelopment.com">rockodevelopment.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

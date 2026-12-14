@@ -1,0 +1,24 @@
+# robots.txt for rockodevelopment.com
+# Location: public_html/robots.txt (site root).
+#
+# The invite landing page at /wrangle and /wrangle/ already sends
+# <meta name="robots" content="noindex, nofollow">. That is the reliable
+# way to keep it out of the index. The Disallow rules below are an extra
+# signal for Googlebot (which supports $ end-of-path). They are written
+# so they do NOT block the indexable legal pages:
+#   /wrangle/privacy/
+#   /wrangle/terms/
+#   /wrangle/child-safety/
+# Crawlers that ignore $ may treat Disallow: /wrangle$ as a prefix and
+# over-block; if that is a concern, rely on the existing noindex and
+# omit the Disallow lines for /wrangle.
+
+User-agent: *
+Allow: /
+
+# Invite landing page only (not legal subpaths).
+Disallow: /wrangle$
+Disallow: /wrangle/$
+Disallow: /wrangle/index.php
+
+Sitemap: https://rockodevelopment.com/sitemap.xml

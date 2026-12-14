@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wrangle: Group Hangout Planner for Android | Rocko Development</title>
+<meta name="description" content="Wrangle is a group hangout planner for Android. Tell Scout what you want to do. It rounds up your Crew, tracks who's in, and keeps the plan on track. Adults 18+.">
+<link rel="canonical" href="https://rockodevelopment.com/apps/wrangle/">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1a1030">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Wrangle: Group Hangout Planner">
+<meta property="og:description" content="A group hangout planner for Android. You say it once. Scout handles the rest. For adults 18+.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rockodevelopment.com/apps/wrangle/">
+<meta property="og:image" content="https://rockodevelopment.com/wrangle/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Rocko Development">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RockoDevLLC">
+<meta name="twitter:title" content="Wrangle: Group Hangout Planner">
+<meta name="twitter:description" content="A group hangout planner for Android. You say it once. Scout handles the rest. For adults 18+.">
+<meta name="twitter:image" content="https://rockodevelopment.com/wrangle/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wrangle: Group Hangout Planner",
+  "description": "Wrangle helps people plan group hangouts without the back-and-forth. Tell Scout what you want to do, and it rounds up your Crew, tracks who's in, and keeps the plan on track. For adults 18+, on Google Play for Android.",
+  "url": "https://rockodevelopment.com/apps/wrangle/",
+  "image": "https://rockodevelopment.com/wrangle/og-image.png",
+  "applicationCategory": "SocialApplication",
+  "operatingSystem": "Android",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Rocko Development LLC",
+    "url": "https://rockodevelopment.com/",
+    "email": "contact@rockodevelopment.com"
+  },
+  "installUrl": "https://play.google.com/store/apps/details?id=app.wrangle",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=app.wrangle"
+}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#140A24;
+  --bg-2:#1E1033;
+  --surface:rgba(255,255,255,.04);
+  --surface-2:rgba(255,255,255,.07);
+  --border:rgba(167,139,250,.18);
+  --border-strong:rgba(167,139,250,.38);
+  --text:#F5F3FF;
+  --text-2:#C4B5FD;
+  --muted:#9C8FBF;
+  --cyan:#22D3EE;
+  --violet:#A78BFA;
+  --purple:#7C4DCC;
+  --radius:16px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter Tight',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 600px at 85% -10%,rgba(124,77,204,.35),transparent 60%),
+    radial-gradient(700px 500px at -10% 40%,rgba(34,211,238,.08),transparent 60%),
+    radial-gradient(800px 600px at 100% 100%,rgba(59,130,246,.12),transparent 60%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:1}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',monospace}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{position:sticky;top:0;z-index:50;background:rgba(20,10,36,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.mark{width:40px;height:40px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;background:var(--bg-2);flex-shrink:0}
+.mark span{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:-.02em}
+.mark b{color:var(--cyan);font-weight:700}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--muted)}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s,border-color .2s}
+.btn-primary{background:var(--cyan);color:#0B1426}
+.btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-1px);background:#5EE3F5}
+.btn-ghost{border:1px solid var(--border-strong);color:var(--text)}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--surface-2);border-color:var(--violet)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+.hero{padding:96px 0 88px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan);letter-spacing:.08em;margin-bottom:16px;display:block}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin-bottom:24px}
+.lede{font-size:clamp(18px,2vw,22px);color:var(--text-2);max-width:720px;margin-bottom:18px}
+.hero-copy{color:var(--muted);font-size:17px;max-width:680px;margin-bottom:32px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fine{margin-top:16px;font-size:13px;color:var(--muted)}
+.fine a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+section{padding:88px 0}
+.alt{background:linear-gradient(180deg,transparent,rgba(30,16,51,.7) 20%,rgba(30,16,51,.7) 80%,transparent)}
+.sec-head{max-width:720px;margin-bottom:48px}
+h2{font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin-bottom:16px}
+.sec-head p{color:var(--text-2);font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px}
+.card h3{font-size:21px;font-weight:700;letter-spacing:-.015em;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15.5px}
+.step-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:.08em;margin-bottom:12px;display:block}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.note{margin-top:28px;color:var(--muted);font-size:15px;max-width:720px}
+.cta-band{text-align:center;padding:64px 32px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.cta-band h2{margin-left:auto;margin-right:auto}
+.cta-band .cta-row{justify-content:center}
+details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px}
+details+details{margin-top:12px}
+summary{cursor:pointer;font-weight:650;font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';float:right;color:var(--cyan);font-family:'JetBrains Mono',monospace}
+details[open] summary::after{content:'–'}
+details p{color:var(--muted);margin-top:12px;font-size:15.5px}
+footer{padding:64px 0 40px;border-top:1px solid var(--border);margin-top:72px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.foot p{color:var(--muted);font-size:15px;max-width:360px;margin-top:16px}
+.foot h4{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.1em;margin-bottom:16px;font-weight:500}
+.foot ul{list-style:none;display:grid;gap:10px}
+.foot ul a{color:var(--text-2);font-size:15px}
+.foot ul a:hover,.foot ul a:focus-visible{color:var(--cyan)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:28px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--border);color:var(--text-2)}
+.social a:hover,.social a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
+.social svg{width:20px;height:20px}
+@media (max-width:800px){
+  .steps,.grid2,.foot{grid-template-columns:1fr}
+  .hero{padding:64px 0 56px}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="https://rockodevelopment.com/" class="brand" aria-label="Rocko Development home">
+      <div class="mark"><span><b>{</b>R<b>}</b></span></div>
+      Rocko Development
+    </a>
+    <nav class="nav-links">
+      <a href="https://rockodevelopment.com/">Home</a>
+      <a href="https://rockodevelopment.com/#products">Products</a>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.wrangle&amp;referrer=utm_source%3Dseo%26utm_medium%3Dorganic%26utm_campaign%3Dwrangle_page">Get it on Google Play</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">// ANDROID APP &middot; ADULTS 18+</span>
+    <h1>Wrangle: Group Hangout Planner</h1>
+    <p class="lede"><span class="grad">You say it once. Scout handles the rest.</span></p>
+    <p class="hero-copy">Wrangle helps you plan group hangouts without the back-and-forth. Tell Scout what you want to do, and it rounds up your Crew, tracks who's in, and keeps the plan on track. Wrangle is for adults 18+, and it is available on Google Play for Android.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.wrangle&amp;referrer=utm_source%3Dseo%26utm_medium%3Dorganic%26utm_campaign%3Dwrangle_page">Get it on Google Play</a>
+      <a class="btn btn-ghost" href="#how-it-works">How it works</a>
+    </div>
+    <p class="fine">A product of <a href="https://rockodevelopment.com/">Rocko Development LLC</a>. This is the Android hangout planner — not other products that also use the Wrangle name.</p>
+  </div>
+</section>
+
+<section id="how-it-works" class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">// HOW IT WORKS</span>
+      <h2>An app to plan hangouts with friends.</h2>
+      <p>Type what you want to do in plain language. Scout reads it back, rounds up your Crew, and helps you keep the plan on track.</p>
+    </div>
+    <div class="steps">
+      <div class="card">
+        <span class="step-num">01</span>
+        <h3>Say it once</h3>
+        <p>Tell Scout what you want to do. Organizers can type a plan in plain language, and Scout reads it back.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">02</span>
+        <h3>Round up your Crew</h3>
+        <p>Crews are the friend groups you plan with. Roundup is the in-app step where Scout gathers replies.</p>
+      </div>
+      <div class="card">
+        <span class="step-num">03</span>
+        <h3>See who's in</h3>
+        <p>People reply I'm in, Maybe, or Can't. You can share an invite from your own phone using Messages or the share sheet. Wrangle itself does not send texts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">// INSIDE THE APP</span>
+      <h2>Built around your Crew.</h2>
+      <p>The main tabs are Plans, Crews, Activity, and Profile, plus a button to start a new plan.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Scout's picks</h3>
+        <p>On venue-style plans, Scout shows Scout's picks — ranked place suggestions — so the organizer can choose and lock the plan. Scout does not pick or lock the venue for you.</p>
+      </div>
+      <div class="card">
+        <h3>I'm in, Maybe, or Can't</h3>
+        <p>Everyone answers in one place, so you are not scrolling a group chat to guess who is coming.</p>
+      </div>
+      <div class="card">
+        <h3>Bar crawl plans</h3>
+        <p>Location is only shared in bar crawl plans, when the organizer chooses to share a rounded starting point. If they don't share it, the start stays private and guests see the bars only. Adults 18+ only.</p>
+      </div>
+      <div class="card">
+        <h3>Free and Wrangle+</h3>
+        <p>Free gets 5 Scout requests a day. Wrangle+ gets 40 a day. Wrangle is free to install on Google Play.</p>
+      </div>
+    </div>
+    <p class="note">Club social chairs, hall councils, campus programming boards, and other adult organizers can use Wrangle to plan with a Crew on Android. It is not official campus software, and it is not for anyone under 18.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="cta-band">
+      <span class="eyebrow">// GOOGLE PLAY</span>
+      <h2>Get the hangout planner app.</h2>
+      <p class="sec-head" style="margin:0 auto 28px">Wrangle: Group Hangout Planner is on Google Play for Android. Adults 18+.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.wrangle&amp;referrer=utm_source%3Dseo%26utm_medium%3Dorganic%26utm_campaign%3Dwrangle_page">Get it on Google Play</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">// FAQ</span>
+      <h2>Questions people search.</h2>
+      <p>These questions come from Google Autocomplete observed on Sunday, Nov 15, 2026, America/Chicago. We did not capture a People Also Ask set in that research pass.</p>
+    </div>
+
+    <details>
+      <summary>What is a group hangout planner?</summary>
+      <p>A group hangout planner is an app for turning “we should hang out” into a real plan with your friends. Wrangle: Group Hangout Planner does that on Android: tell Scout what you want to do, and it rounds up your Crew, tracks who's in, and keeps the plan on track. Wrangle is for adults 18+.</p>
+    </details>
+    <details>
+      <summary>How do I plan hangouts with friends?</summary>
+      <p>Say what you want to do in plain language, share it with the friends you actually hang out with, and collect a clear I'm in, Maybe, or Can't from each person. In Wrangle, Scout reads your request back, Roundup gathers replies from your Crew, and you can share an invite from your own phone. Wrangle does not send texts for you. Available on Google Play for Android, for adults 18+.</p>
+    </details>
+    <details>
+      <summary>Is there an app to make plans with friends on Android?</summary>
+      <p>Yes. Wrangle is a group hangout planner on Google Play for Android. It is not available on the App Store or iPhone. It is for adults 18+.</p>
+    </details>
+    <details>
+      <summary>Is there a group planning app for clubs?</summary>
+      <p>Adult club organizers — including social chairs — can use Wrangle to plan with a Crew, track who's in, and keep a plan on track. It is an Android app for adults 18+, not a campus administration system and not a product for minors.</p>
+    </details>
+    <details>
+      <summary>Can a hangout planner app help with planning hangouts as adults?</summary>
+      <p>Wrangle is for adults 18+ only. There is an age confirmation at first open (and at sign-up). There is no Teen Mode. Get it on Google Play for Android.</p>
+    </details>
+    <details>
+      <summary>Is Wrangle a bar crawl planner?</summary>
+      <p>You can plan a bar crawl with your Crew in Wrangle. Location is only shared in bar crawl plans, when the organizer chooses to share a rounded starting point. If they don't share it, the start stays private and guests see the bars only. Wrangle is not a route-map generator. Adults 18+ only, on Android.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <div class="brand"><div class="mark"><span><b>{</b>R<b>}</b></span></div>Rocko Development LLC</div>
+        <p>Wrangle: Group Hangout Planner is made by Rocko Development LLC. Questions: <a href="mailto:contact@rockodevelopment.com">contact@rockodevelopment.com</a>.</p>
+      </div>
+      <div>
+        <h4>WRANGLE</h4>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=app.wrangle&amp;referrer=utm_source%3Dseo%26utm_medium%3Dorganic%26utm_campaign%3Dwrangle_page">Google Play</a></li>
+          <li><a href="/wrangle/privacy/">Privacy Policy</a></li>
+          <li><a href="/wrangle/terms/">Terms of Use</a></li>
+          <li><a href="/wrangle/child-safety/">Child Safety Standards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>COMPANY</h4>
+        <ul>
+          <li><a href="https://rockodevelopment.com/">Home</a></li>
+          <li><a href="https://rockodevelopment.com/#products">Products</a></li>
+          <li><a href="https://rockodevelopment.com/#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="mono">&copy; 2026 ROCKO DEVELOPMENT LLC</span>
+      <div class="social">
+        <a href="https://x.com/rockodevllc" aria-label="Rocko Development on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26L22.75 21.75h-6.63l-5.19-6.79-5.94 6.79H1.68l7.73-8.84L1.25 2.25h6.8l4.69 6.2 5.504-6.2z"/></svg></a>
+        <a href="mailto:contact@rockodevelopment.com" aria-label="Email Rocko Development"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9zM19.2 7H4.8l7.2 4.4L19.2 7z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+</body>
+</html>
